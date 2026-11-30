@@ -426,7 +426,7 @@ Given the complexities of U.S. tax law, especially for those with international 
         },
         step4: {
           title: '세무 신고서 준비',
-          description: '저희는 세무 신고서 준비와 세금 계산 서비스를 제공합니다. 신고서 작성은 계약서 서명 접수 후 10영업일 이내에 완료됩니다.'
+          description: '저희는 세무 신고서 준비와 세금 계산 서비스를 제공합니다. 신고서 작성은 계약서 서명 접수 후 10 영업일 이내에 완료됩니다.'
         },
         step5: {
           title: '신고서 검토',
