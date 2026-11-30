@@ -5,14 +5,17 @@
         <button type="button" class="kq-close" aria-label="닫기" @click="close"><X :size="22" aria-hidden="true" /></button>
         <h2 id="kq-title">카카오톡 상담</h2>
         <template v-if="kakaoMode === 'mobile'">
-          <p class="kq-sub">카카오톡이 자동으로 열리지 않았나요?<br />아래 버튼을 누르거나, ID로 친구 추가해 주세요.</p>
-          <a :href="appUrl" class="btn kq-open">카카오톡 열기</a>
-          <button type="button" class="btn kq-copy" @click="copyId">
+          <p class="kq-sub">카카오톡 ID로 친구 추가한 뒤 메시지를 남겨 주세요.</p>
+          <p class="kq-id kq-id--big">카카오톡 ID <strong>{{ kakaoId }}</strong></p>
+          <button type="button" class="btn kq-open" @click="copyId">
             <component :is="copied ? Check : Copy" :size="18" aria-hidden="true" />
-            {{ copied ? 'ID가 복사되었습니다' : `ID 복사하기 (${kakaoId})` }}
+            {{ copied ? 'ID가 복사되었습니다' : 'ID 복사하기' }}
           </button>
-          <p class="kq-help">카카오톡 › 친구 추가 › ID로 추가에서 <strong>{{ kakaoId }}</strong>를 검색해 주세요.</p>
-          <p class="kq-help">인스타그램·네이버 앱 안에서 보고 계시면 카카오톡이 열리지 않을 수 있어요. 오른쪽 위 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.</p>
+          <ol class="kq-steps">
+            <li>카카오톡을 열고 <strong>친구 추가</strong>를 누릅니다.</li>
+            <li><strong>ID로 추가</strong>를 선택합니다.</li>
+            <li><strong>{{ kakaoId }}</strong>를 붙여넣고 검색해 추가합니다.</li>
+          </ol>
         </template>
         <template v-else>
           <p class="kq-sub">휴대폰 카메라나 카카오톡으로 QR 코드를 스캔해 주세요.</p>
@@ -27,7 +30,7 @@
 <script>
 import { watch, ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { X, Copy, Check } from 'lucide-vue-next';
-import { kakaoQrOpen, kakaoMode, kakaoAppUrl } from '../../composables/useKakao';
+import { kakaoQrOpen, kakaoMode } from '../../composables/useKakao';
 import { CONTACT } from '../../data/site';
 
 export default {
@@ -36,7 +39,6 @@ export default {
   setup() {
     const dialog = ref(null);
     const copied = ref(false);
-    const appUrl = ref('');
     const kakaoId = CONTACT.kakaoId;
     const close = () => { kakaoQrOpen.value = false; };
     const copyId = async () => {
@@ -59,14 +61,13 @@ export default {
     watch(kakaoQrOpen, async (open) => {
       if (open) {
         copied.value = false;
-        appUrl.value = kakaoAppUrl();
         await nextTick();
         dialog.value?.focus();
       }
     });
     onMounted(() => window.addEventListener('keydown', onKey));
     onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
-    return { kakaoQrOpen, kakaoMode, kakaoId, appUrl, copied, copyId, close, dialog, Copy, Check };
+    return { kakaoQrOpen, kakaoMode, kakaoId, copied, copyId, close, dialog, Copy, Check };
   },
 };
 </script>
@@ -111,17 +112,28 @@ export default {
 .kq-dialog img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .kq-id { margin-top: 0.9rem; font-size: 0.9rem; color: var(--body); }
 .kq-id strong { color: var(--ink); }
-.kq-open,
-.kq-copy {
+.kq-id--big { margin: 0.4rem 0 0.2rem; font-size: 1rem; }
+.kq-id--big strong { font-size: 1.25rem; letter-spacing: 0.02em; }
+.kq-open {
   width: 100%;
-  margin-top: 0.6rem;
+  margin-top: 0.9rem;
+  padding: 0 1rem;
   border-radius: 12px;
   font-size: 1rem;
+  background: #fee500;
+  color: #191600;
 }
-.kq-open { background: #fee500; color: #191600; }
 .kq-open:hover { background: #fada0a; color: #191600; }
-.kq-copy { padding: 0 1rem; border: 1px solid var(--line); background: #fff; color: var(--navy-800); }
-.kq-copy:hover { background: var(--navy-50); }
-.kq-help { margin-top: 0.8rem; font-size: 0.82rem; line-height: 1.6; color: var(--muted); text-align: left; }
-.kq-help strong { color: var(--ink); }
+.kq-steps {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem 0.9rem 2.1rem;
+  border-radius: 12px;
+  background: var(--navy-50);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--body);
+  text-align: left;
+}
+.kq-steps li + li { margin-top: 0.25rem; }
+.kq-steps strong { color: var(--ink); }
 </style>
