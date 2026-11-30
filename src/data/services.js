@@ -172,6 +172,17 @@ export const servicesCopy = {
     ko: '한국에 거주하는 미국 시민권자·영주권자와 미국 원천소득이 있는 분들을 위한 서비스입니다. 매년 하는 정기 신고부터 여러 해 미신고 정리까지 캘리포니아 CPA가 직접 처리합니다.',
     en: 'Services for U.S. citizens and green card holders living in Korea, and for others with U.S.-source income. From the annual return to multi-year catch-up filings, handled directly by a California CPA.',
   },
+  worldwide: {
+    title: { ko: '해외 어디에 계시든 신고를 도와드립니다', en: 'Wherever you live, we can help' },
+    text: {
+      ko: '한국뿐 아니라 일본, 중국, 캐나다, 아랍에미리트 등 전 세계에 거주하는 미국 시민권자·영주권자의 미국 세금 신고도 맡고 있습니다. 한국 밖에 계신 분들은 상담부터 서류 전달, 서명까지 모두 온라인으로 진행합니다.',
+      en: 'Besides Korea, we prepare U.S. returns for citizens and green card holders living in Japan, China, Canada, the UAE and elsewhere. For clients outside Korea, everything from the consultation to document exchange and signing is done online.',
+    },
+    places: {
+      ko: ['한국', '일본', '중국', '캐나다', '아랍에미리트', '그 밖의 국가'],
+      en: ['Korea', 'Japan', 'China', 'Canada', 'UAE', 'Other countries'],
+    },
+  },
   stepsTitle: { ko: '진행 절차', en: 'How we work' },
   feeNote: {
     ko: '비용은 신고 범위와 자료의 복잡도에 따라 달라집니다. 상담 후 작업을 시작하기 전에 견적을 안내해 드립니다.',

@@ -193,6 +193,10 @@ However, IRS resources are often strained, leading to long wait times and potent
 Given the complexities of U.S. tax law, especially for those with international financial interests, it's highly recommended to seek professional tax advice. A qualified tax professional can provide personalized guidance, ensure compliance with all relevant regulations, and potentially identify opportunities for tax optimization.
 `
           },
+          {
+            question: 'I live outside Korea (for example in Japan, China, Canada or the UAE). Can you still prepare my U.S. return?',
+            answer: 'Yes. We help U.S. citizens and green card holders wherever they live. For clients outside Korea, everything from the consultation to document exchange and signing is done online.'
+          },
         ]
       },
       contact: {
@@ -512,6 +516,10 @@ Given the complexities of U.S. tax law, especially for those with international 
 •	지역 IRS 사무소에서 대면 약속 예약
 IRS는 업무 과중으로 처리가 지연되어 납세자들이 어려움을 겪을 수 있으나, 저희의 전문성을 활용하시면 세금 문제를 보다 효율적으로 해결하실 수 있습니다. 저희는 IRS 절차에 익숙하여 복잡한 세금 문제도 전문적으로 처리하며, 개인별 맞춤형 상담을 통해 귀하의 상황에 가장 적합한 해결책을 제시해 드립니다. 까다로운 세법에 대한 전문 지식을 바탕으로 법규 준수는 물론, 최적의 세금 절감 방안을 찾아 불필요한 세금 부담을 줄이고 효과적인 세무 전략을 수립해 드립니다.
 `
+          },
+          {
+            question: '한국이 아닌 다른 나라(일본, 중국, 캐나다, 아랍에미리트 등)에 살아도 미국 세금 신고를 맡길 수 있나요?',
+            answer: '네. 전 세계 어디에 거주하시든 미국 시민권자·영주권자의 미국 세금 신고를 도와드립니다. 한국 밖에 계신 분들은 상담부터 서류 전달, 서명까지 모두 온라인으로 진행합니다.'
           },
         ]
       },

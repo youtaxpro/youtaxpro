@@ -275,6 +275,58 @@ export const routeSeo = [
       en: 'The official IRS route for non-willful non-filers. Taxpayers abroad (SFOP) catch up with 3 years of returns and 6 years of FBARs and no penalty. Eligibility, Form 14653, and the 5% penalty for U.S. residents.',
     },
   },
+  {
+    path: '/child-tax-credit',
+    name: 'ChildTaxCredit',
+    landingKey: 'child-tax-credit',
+    title: {
+      ko: '자녀 세액공제(CTC) 환급 가이드 | 버클리유에스택스',
+      en: 'Child Tax Credit for Americans in Korea | Berkeley U.S. Tax Advisors',
+    },
+    description: {
+      ko: '한국 거주 미국인도 자녀 1명당 최대 $2,200 공제, $1,700까지 환급. FEIE를 쓰면 환급이 막히는 이유와 요건 정리.',
+      en: 'Americans in Korea can claim up to $2,200 per child, with up to $1,700 refundable. Requirements, SSN rules, and why the FEIE blocks the refund.',
+    },
+  },
+  {
+    path: '/nonresident-spouse',
+    name: 'NonresidentSpouse',
+    landingKey: 'nonresident-spouse',
+    title: {
+      ko: '배우자가 외국인일 때 미국 세금 신고 | 버클리유에스택스',
+      en: 'Filing with a Nonresident Alien Spouse | Berkeley U.S. Tax Advisors',
+    },
+    description: {
+      ko: '배우자 중 한 명만 미국인일 때 별도 신고, 세대주 신고, 공동 신고 선택의 장단점과 주의할 점을 정리했습니다.',
+      en: 'Married to a nonresident alien? Compare married filing separately, head of household and the election to file jointly, with the trade-offs.',
+    },
+  },
+  {
+    path: '/korean-corporation',
+    name: 'KoreanCorporation',
+    landingKey: 'korean-corporation',
+    title: {
+      ko: '한국 법인 대표의 미국 세금(Form 5471) | 버클리유에스택스',
+      en: 'Owning a Korean Company: Form 5471 Guide | Berkeley U.S. Tax Advisors',
+    },
+    description: {
+      ko: '한국 법인 지분 10% 이상 미국인은 Form 5471 보고 의무. 배당 전 과세(GILTI), 벌금, 누락분 정리 방법.',
+      en: 'U.S. owners of 10% or more of a Korean company must file Form 5471. CFC rules, GILTI, penalties and how to fix missed years.',
+    },
+  },
+  {
+    path: '/tax-extension',
+    name: 'TaxExtension',
+    landingKey: 'tax-extension',
+    title: {
+      ko: '미국 세금 신고 연장 가이드(해외 거주자) | 버클리유에스택스',
+      en: 'U.S. Tax Extensions for Americans Abroad | Berkeley U.S. Tax Advisors',
+    },
+    description: {
+      ko: '해외 거주자는 6월 15일 자동 연장, Form 4868로 10월 15일까지. 이자·가산세와 12월 추가 연장 방법.',
+      en: 'Americans abroad get an automatic extension to June 15 and can extend to October 15 with Form 4868. Interest, penalties and the December option.',
+    },
+  },
 ];
 
 export const routeSeoByName = Object.fromEntries(routeSeo.map((r) => [r.name, r]));

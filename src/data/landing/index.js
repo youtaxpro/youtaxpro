@@ -16,6 +16,10 @@ import fatca from './fatca.js';
 import amendedReturn from './amendedReturn.js';
 import irsNotice from './irsNotice.js';
 import nonresident from './nonresident.js';
+import childTaxCredit from './childTaxCredit.js';
+import nonresidentSpouse from './nonresidentSpouse.js';
+import koreanCorporation from './koreanCorporation.js';
+import taxExtension from './taxExtension.js';
 
 export const landingPages = {
   'tax-calendar': taxCalendar,
@@ -32,6 +36,10 @@ export const landingPages = {
   'amended-return': amendedReturn,
   'irs-notice': irsNotice,
   nonresident,
+  'child-tax-credit': childTaxCredit,
+  'nonresident-spouse': nonresidentSpouse,
+  'korean-corporation': koreanCorporation,
+  'tax-extension': taxExtension,
 };
 
 // 서비스 성격의 페이지 — /services 에서 안내하고 가이드 목록(/guides·푸터)에는 넣지 않는다.

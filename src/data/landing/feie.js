@@ -139,6 +139,7 @@ export default {
     ],
 
     related: [
+      { path: '/child-tax-credit', label: { ko: '자녀 세액공제 환급', en: 'Child Tax Credit' } },
       { path: '/exit-tax', label: { ko: '국적포기세(Exit Tax)', en: 'U.S. Exit Tax' } },
       { path: '/pfic', label: { ko: 'PFIC(해외 펀드 세금)', en: 'PFIC Guide' } },
       { path: '/fbar', label: { ko: 'FBAR 신고 안내', en: 'FBAR Filing' } },
@@ -272,6 +273,7 @@ export default {
     ],
 
     related: [
+      { path: '/child-tax-credit', label: { ko: '자녀 세액공제 환급', en: 'Child Tax Credit' } },
       { path: '/exit-tax', label: { ko: '국적포기세(Exit Tax)', en: 'U.S. Exit Tax' } },
       { path: '/pfic', label: { ko: 'PFIC(해외 펀드 세금)', en: 'PFIC Guide' } },
       { path: '/fbar', label: { ko: 'FBAR 신고 안내', en: 'FBAR Filing' } },

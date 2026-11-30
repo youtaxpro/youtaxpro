@@ -7,8 +7,9 @@ export const CONTACT = {
   email: 'amy@youtaxpro.com',
   fax: '02-6280-1040',
   // 카카오톡 QR 코드 링크의 ID(https://qr.kakao.com/talk/<ID>).
-  // 휴대폰에서는 웹 중간 페이지 없이 카카오톡 앱을 바로 연다(src/components/common/ContactFab.vue).
+  // 휴대폰에서는 카카오톡 앱을 바로 열고, 실패하면 안내 창을 띄운다(src/composables/useKakao.js).
   kakaoQrId: '_MpPSgDHJ3ndUX1PwpzxPmeskvw-',
+  kakaoId: 'berkeleytax', // 앱이 안 열릴 때 'ID로 친구 추가' 안내용
 };
 
 // 공식 채널 — 푸터·홈·문의 페이지·구조화 데이터(sameAs)에 공통으로 쓰인다.

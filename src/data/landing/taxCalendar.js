@@ -4,6 +4,7 @@
 // [확인] 표시는 내부 검수용이며 화면에는 노출되지 않는다(landing/index.js 에서 제거).
 
 const related = [
+  { path: '/tax-extension', label: { ko: '신고 연장 가이드', en: 'Filing Extensions' } },
   { path: '/feie', label: { ko: '해외근로소득 공제(FEIE)', en: 'FEIE Guide' } },
   { path: '/fbar', label: { ko: 'FBAR · FATCA 신고', en: 'FBAR & FATCA' } },
   { path: '/streamlined', label: { ko: 'Streamlined 간소화 절차', en: 'Streamlined Procedures' } },
