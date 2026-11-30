@@ -96,9 +96,6 @@
               <router-link :to="lp('/contactus')" class="btn btn-gold">
                 {{ doc.cta.button }}<ArrowRight :size="18" aria-hidden="true" />
               </router-link>
-              <a :href="kakaoWebUrl" class="btn btn-ghost" @click="openKakao">
-                <MessageCircle :size="18" aria-hidden="true" />{{ en ? 'KakaoTalk' : '카카오톡 상담' }}
-              </a>
             </div>
           </aside>
 
@@ -136,18 +133,17 @@ import { useRoute } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import {
   ChevronRight, ChevronDown, CalendarCheck, List as ListIcon, Info, AlertTriangle,
-  Plus, ArrowRight, MessageCircle, BookOpen,
+  Plus, ArrowRight, BookOpen,
 } from 'lucide-vue-next';
 import MainLayout from '../layouts/MainLayout.vue';
 import { landingDoc } from '../data/landing';
 import { useLocalePath } from '../composables/useLocalePath';
-import { kakaoWebUrl, openKakao } from '../composables/useKakao';
 
 export default {
   name: 'LandingPage',
   components: {
     MainLayout, ChevronRight, ChevronDown, CalendarCheck, ListIcon, Info, AlertTriangle,
-    Plus, ArrowRight, MessageCircle, BookOpen,
+    Plus, ArrowRight, BookOpen,
   },
   setup() {
     const route = useRoute();
@@ -177,7 +173,7 @@ export default {
     onBeforeUnmount(() => mq?.removeEventListener?.('change', sync));
     const onTocClick = () => { if (mq && !mq.matches) tocOpen.value = false; };
 
-    return { doc, locale, en, lp, toc, tocOpen, onTocClick, kakaoWebUrl, openKakao };
+    return { doc, locale, en, lp, toc, tocOpen, onTocClick };
   },
 };
 </script>
