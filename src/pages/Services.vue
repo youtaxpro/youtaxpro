@@ -26,6 +26,17 @@
         </ul>
       </section>
 
+      <section class="sv-world">
+        <Globe2 :size="28" class="sv-world-icon" aria-hidden="true" />
+        <div>
+          <h2>{{ t(copy.worldwide.title) }}</h2>
+          <p>{{ t(copy.worldwide.text) }}</p>
+          <ul class="sv-world-places">
+            <li v-for="place in t(copy.worldwide.places)" :key="place">{{ place }}</li>
+          </ul>
+        </div>
+      </section>
+
       <section class="sv-group">
         <h2>{{ t(copy.stepsTitle) }}</h2>
         <ol class="sv-steps">
@@ -52,6 +63,7 @@
 
 <script>
 import { useI18n } from 'vue-i18n';
+import { Globe2 } from 'lucide-vue-next';
 import MainLayout from '../layouts/MainLayout.vue';
 import { useLocalePath } from '../composables/useLocalePath';
 import { serviceGroups, serviceSteps, servicesCopy } from '../data/services';
@@ -61,7 +73,7 @@ import canyonAvif from '../assets/optimized/grand_canyon.avif';
 
 export default {
   name: 'Services',
-  components: { MainLayout },
+  components: { MainLayout, Globe2 },
   setup() {
     const { locale } = useI18n();
     const { lp } = useLocalePath();
@@ -122,6 +134,34 @@ export default {
 
 .sv-group {
   margin-bottom: 2.5rem;
+}
+
+.sv-world {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold-500);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.sv-world-icon { flex: none; color: var(--navy-600); margin-top: 0.1rem; }
+.sv-world h2 { font-size: 1.15rem; color: var(--navy-900); margin: 0 0 0.5rem; }
+.sv-world p { font-size: 0.93rem; line-height: 1.7; color: var(--body); margin: 0 0 0.9rem; }
+.sv-world-places { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sv-world-places li {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--navy-50);
+  color: var(--navy-800);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .sv-world { flex-direction: column; gap: 0.6rem; padding: 1.25rem; }
 }
 
 .sv-group > h2 {

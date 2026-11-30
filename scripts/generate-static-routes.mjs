@@ -235,6 +235,8 @@ function bodyHtml(route, locale) {
       );
     }
     parts.push(
+      `<h2>${esc(servicesCopy.worldwide.title[locale])}</h2>`,
+      `<p>${esc(servicesCopy.worldwide.text[locale])}</p>`,
       `<h2>${esc(servicesCopy.stepsTitle[locale])}</h2>`,
       `<ol>${serviceSteps.map((st) => `<li><strong>${esc(st.title[locale])}</strong> — ${esc(st.text[locale])}</li>`).join('')}</ol>`,
       `<p>${esc(servicesCopy.feeNote[locale])}</p>`,
