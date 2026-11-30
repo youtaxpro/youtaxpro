@@ -18,6 +18,14 @@ function isMobile() {
   );
 }
 
+// 카카오톡 앱 첫 화면 열기(QR 스캔용 kakaotalkqrcode:// 스킴은 쓰지 않는다).
+// Android는 앱 이름을 지정한 intent 링크, iPhone은 kakaotalk:// 스킴.
+export function kakaoAppHomeUrl() {
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) return 'intent://#Intent;scheme=kakaotalk;package=com.kakao.talk;end;';
+  return 'kakaotalk://';
+}
+
 export function openKakao(event) {
   gaEvent('contact_click', { method: 'kakao' });
   if (event) event.preventDefault();

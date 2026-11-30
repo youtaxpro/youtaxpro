@@ -39,7 +39,7 @@
               <p>
                 {{ locale === 'en'
                   ? 'Tell us your situation and a CPA will get back to you within one business day.'
-                  : '상황을 알려 주시면 담당 CPA가 1영업일 이내에 답변드립니다.' }}
+                  : '상황을 알려 주시면 담당 CPA가 1 영업일 이내에 답변드립니다.' }}
               </p>
               <router-link :to="lp('/contactus')" class="btn btn-gold">{{ $t('nav.contactUs') }}</router-link>
             </div>

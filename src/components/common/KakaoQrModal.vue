@@ -7,12 +7,16 @@
         <template v-if="kakaoMode === 'mobile'">
           <p class="kq-sub">카카오톡 ID로 친구 추가한 뒤 메시지를 남겨 주세요.</p>
           <p class="kq-id kq-id--big">카카오톡 ID <strong>{{ kakaoId }}</strong></p>
-          <button type="button" class="btn kq-open" @click="copyId">
+          <button type="button" class="btn kq-open" @click="copyAndOpen">
+            <MessageCircle :size="18" aria-hidden="true" />
+            ID 복사하고 카카오톡 열기
+          </button>
+          <button type="button" class="btn kq-copy" @click="copyId">
             <component :is="copied ? Check : Copy" :size="18" aria-hidden="true" />
-            {{ copied ? 'ID가 복사되었습니다' : 'ID 복사하기' }}
+            {{ copied ? 'ID가 복사되었습니다' : 'ID만 복사하기' }}
           </button>
           <ol class="kq-steps">
-            <li>카카오톡을 열고 <strong>친구 추가</strong>를 누릅니다.</li>
+            <li>카카오톡에서 <strong>친구 추가</strong>를 누릅니다.</li>
             <li><strong>ID로 추가</strong>를 선택합니다.</li>
             <li><strong>{{ kakaoId }}</strong>를 붙여넣고 검색해 추가합니다.</li>
           </ol>
@@ -29,13 +33,13 @@
 
 <script>
 import { watch, ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
-import { X, Copy, Check } from 'lucide-vue-next';
-import { kakaoQrOpen, kakaoMode } from '../../composables/useKakao';
+import { X, Copy, Check, MessageCircle } from 'lucide-vue-next';
+import { kakaoQrOpen, kakaoMode, kakaoAppHomeUrl } from '../../composables/useKakao';
 import { CONTACT } from '../../data/site';
 
 export default {
   name: 'KakaoQrModal',
-  components: { X },
+  components: { X, MessageCircle },
   setup() {
     const dialog = ref(null);
     const copied = ref(false);
@@ -57,6 +61,11 @@ export default {
       }
       copied.value = true;
     };
+    // ID를 복사한 다음 카카오톡 앱 첫 화면을 연다(QR 스캔 화면이 아님).
+    const copyAndOpen = async () => {
+      await copyId();
+      window.location.href = kakaoAppHomeUrl();
+    };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     watch(kakaoQrOpen, async (open) => {
       if (open) {
@@ -67,7 +76,7 @@ export default {
     });
     onMounted(() => window.addEventListener('keydown', onKey));
     onBeforeUnmount(() => window.removeEventListener('keydown', onKey));
-    return { kakaoQrOpen, kakaoMode, kakaoId, copied, copyId, close, dialog, Copy, Check };
+    return { kakaoQrOpen, kakaoMode, kakaoId, copied, copyId, copyAndOpen, close, dialog, Copy, Check };
   },
 };
 </script>
@@ -124,6 +133,17 @@ export default {
   color: #191600;
 }
 .kq-open:hover { background: #fada0a; color: #191600; }
+.kq-copy {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--navy-800);
+}
+.kq-copy:hover { background: var(--navy-50); color: var(--navy-800); }
 .kq-steps {
   margin: 1rem 0 0;
   padding: 0.9rem 1rem 0.9rem 2.1rem;
