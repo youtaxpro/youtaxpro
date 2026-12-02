@@ -1,5 +1,13 @@
 <template>
-  <section id="insights" class="section section--tint">
+  <section id="insights" class="section insights">
+    <!-- 서울 야경 배경: 섹션 전체 -->
+    <div class="insights-bg" aria-hidden="true">
+      <picture>
+        <source :srcset="seoulAvif" type="image/avif" />
+        <source :srcset="seoulWebp" type="image/webp" />
+        <img :src="seoulJpg" alt="" loading="lazy" decoding="async" />
+      </picture>
+    </div>
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Insights</span>
@@ -50,6 +58,9 @@ import { useI18n } from 'vue-i18n';
 import { Instagram, ArrowUpRight } from 'lucide-vue-next';
 import { SOCIAL } from '../../data/site';
 import blog from '../../data/blogPosts.json';
+import seoulJpg from '../../assets/seoul_night.jpg';
+import seoulWebp from '../../assets/optimized/seoul_night.webp';
+import seoulAvif from '../../assets/optimized/seoul_night.avif';
 import { gaEvent } from '../../seo/analytics';
 
 export default {
@@ -63,12 +74,27 @@ export default {
       ? new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.')
       : '');
     const track = (target) => gaEvent('blog_click', { target });
-    return { locale, posts, SOCIAL, formatDate, track };
+    return { locale, posts, SOCIAL, formatDate, track, seoulJpg, seoulWebp, seoulAvif };
   },
 };
 </script>
 
 <style scoped>
+/* 서울 야경 배경 + 남색 오버레이. 어두운 사진이라 제목은 흰색, 카드는 흰 배경을 유지한다. */
+.insights { position: relative; isolation: isolate; background: var(--navy-900); overflow: hidden; }
+.insights-bg { position: absolute; inset: 0; z-index: -2; }
+.insights-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% center; } /* 롯데월드타워 기준 */
+.insights::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 24, 56, 0.5) 0%, rgba(8, 24, 56, 0.35) 100%);
+}
+.insights .section-head h2 { color: #fff; }
+.insights .section-head p { color: rgba(255, 255, 255, 0.88); }
+.insights .section-head .eyebrow { color: var(--gold-500); }
+
 .insights-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -131,5 +157,6 @@ export default {
 @media (max-width: 860px) {
   .insights-grid { grid-template-columns: 1fr; }
   .channels { grid-auto-rows: auto; }
+  .insights-bg img { object-position: 50% center; } /* 타워가 제목 뒤로 겹치지 않게 오른쪽으로 */
 }
 </style>

@@ -2,6 +2,18 @@
   "source": "https://berkeleytax.tistory.com/rss",
   "posts": [
     {
+      "title": "해외송금 1만 달러, 신고 안 하면 잡혀간다는 말 진짜인가요",
+      "link": "https://berkeleytax.tistory.com/137",
+      "date": "2026-12-01T23:47:18.000Z",
+      "category": "해외계좌·FBAR·FATCA"
+    },
+    {
+      "title": "내가 가입한 한국 펀드, PFIC인지 어떻게 확인하나요",
+      "link": "https://berkeleytax.tistory.com/136",
+      "date": "2026-11-30T07:33:54.000Z",
+      "category": "한국 투자·금융상품"
+    },
+    {
       "title": "외국신탁에서 돈을 받았다면, 세금은 어떻게 계산하나요",
       "link": "https://berkeleytax.tistory.com/135",
       "date": "2026-11-27T01:56:43.000Z",
@@ -48,18 +60,6 @@
       "link": "https://berkeleytax.tistory.com/128",
       "date": "2026-11-11T02:27:06.000Z",
       "category": "부동산 세금"
-    },
-    {
-      "title": "한국 아파트 담보대출 이자, 미국 신고서에서 공제될까요",
-      "link": "https://berkeleytax.tistory.com/127",
-      "date": "2026-11-10T02:14:38.000Z",
-      "category": "부동산 세금"
-    },
-    {
-      "title": "한국 거주 미국인, 건강보험은 ACA와 무관합니다",
-      "link": "https://berkeleytax.tistory.com/126",
-      "date": "2026-11-09T13:10:11.000Z",
-      "category": "연금·가족·생활"
     }
   ]
 }
