@@ -3,10 +3,7 @@
     <div class="nav-inner">
       <router-link :to="lp('/')" class="brand" aria-label="Berkeley U.S. Tax Advisors">
         <img src="/berk.png" alt="" width="44" height="44" />
-        <span class="brand-text">
-          <strong>Berkeley</strong>
-          <small>U.S. Tax Advisors</small>
-        </span>
+        <span class="brand-word">Berkeley U.S. Tax Advisors</span>
       </router-link>
 
       <ul class="nav-links">
@@ -141,9 +138,17 @@ export default {
   text-align: left;
 }
 .brand img { width: 44px; height: 44px; background: #fff; border-radius: 50%; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-text strong { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.01em; }
-.brand-text small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+/* 공식 로고의 글씨를 마스크로 사용 — 글자색(currentColor)을 따라 남색/흰색으로 바뀐다 */
+.brand-word {
+  display: block;
+  height: 46px;
+  aspect-ratio: 608.97 / 225.81;
+  overflow: hidden;
+  font-size: 0;
+  background: currentColor;
+  -webkit-mask: url('../../assets/berkeley-wordmark.svg') left center / contain no-repeat;
+  mask: url('../../assets/berkeley-wordmark.svg') left center / contain no-repeat;
+}
 
 .nav-links {
   display: flex;
@@ -245,6 +250,6 @@ export default {
   .nav-inner { height: 64px; padding: 0 16px; gap: 0.75rem; }
   .nav-cta { display: none; }
   .brand img { width: 38px; height: 38px; }
-  .brand-text strong { font-size: 1rem; }
+  .brand-word { height: 40px; }
 }
 </style>
