@@ -23,7 +23,7 @@ export default {
         h: '국적포기세란 무엇인가',
         body: [
           '국적포기세(Expatriation Tax)는 IRC 877A에 따라 "covered expatriate(대상 포기자)"에게 부과됩니다. 시민권 포기일 또는 영주권 종료일 직전 날에 전 세계 자산을 공정시장가치로 매각한 것으로 간주하고, 그 간주 이익에서 일정 면제금액을 뺀 금액에 세금을 매깁니다.',
-          { callout: { tone: 'info', text: '국무부에 내는 시민권 포기 수수료(약 USD 2,350 [확인])는 이 세금과 완전히 별개입니다. 국적포기세는 IRS 소관, 포기 수수료는 국무부 소관입니다.' } },
+          { callout: { tone: 'info', text: '국무부에 내는 시민권 포기 행정 수수료(USD 450, 2026년 4월 13일부터 기존 USD 2,350에서 인하)는 이 세금과 완전히 별개입니다. 국적포기세는 IRS 소관, 포기 수수료는 국무부 소관입니다.' } },
         ],
       },
       {
@@ -147,7 +147,7 @@ export default {
         h: 'What the exit tax is',
         body: [
           'The expatriation tax under IRC 877A applies to a "covered expatriate." Your worldwide assets are treated as sold at fair market value the day before your expatriation date, and gain above an exclusion amount is taxed.',
-          { callout: { tone: 'info', text: 'The State Department renunciation fee (about USD 2,350 [verify]) is entirely separate — that is a State Department fee, not an IRS tax.' } },
+          { callout: { tone: 'info', text: 'The State Department renunciation fee (USD 450, reduced from USD 2,350 as of April 13, 2026) is entirely separate — that is a State Department fee, not an IRS tax.' } },
         ],
       },
       {

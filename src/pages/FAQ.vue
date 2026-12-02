@@ -5,32 +5,75 @@
         eyebrow="FAQ"
         :title="$t('faq.title')"
         :lead="locale === 'en'
-          ? 'Common questions from U.S. citizens and green card holders living in Korea.'
-          : '한국에 거주하는 미국 시민권자·영주권자가 가장 많이 묻는 질문을 모았습니다.'"
+          ? 'Answers to common U.S. tax questions from Americans in Korea, U.S. residents with Korean assets, and Korean-American families worldwide.'
+          : '한국 거주 미국 시민권자·영주권자, 한국 자산이 있는 미국 거주자, 그리고 전 세계 한인 가정이 가장 많이 묻는 미국 세금 질문을 주제별로 모았습니다.'"
       />
 
       <section class="section">
         <div class="container fq-wrap">
-          <div class="fq-list">
-            <div v-for="(item, i) in items" :key="i" class="fq-item" :class="{ open: open === i }">
-              <h2>
-                <button
-                  :id="`fq-q-${i}`"
-                  type="button"
-                  class="fq-q"
-                  :aria-expanded="open === i"
-                  :aria-controls="`fq-a-${i}`"
-                  @click="open = open === i ? null : i"
-                >
-                  <span class="fq-num">Q{{ i + 1 }}</span>
-                  <span class="fq-q-text">{{ item.question }}</span>
-                  <ChevronDown :size="20" class="fq-chev" aria-hidden="true" />
+          <div class="fq-main">
+            <div class="fq-tools">
+              <label class="fq-search">
+                <Search :size="18" aria-hidden="true" />
+                <input
+                  v-model="query"
+                  type="search"
+                  :placeholder="locale === 'en' ? 'Search questions (e.g. FBAR, gift, child)' : '질문 검색 (예: FBAR, 증여, 자녀)'"
+                  :aria-label="locale === 'en' ? 'Search FAQ' : 'FAQ 검색'"
+                />
+              </label>
+              <div class="fq-cats" role="group" :aria-label="locale === 'en' ? 'FAQ categories' : 'FAQ 카테고리'">
+                <button type="button" class="fq-cat" :class="{ active: active === 'all' }" :aria-pressed="active === 'all'" @click="select('all')">
+                  {{ locale === 'en' ? 'All' : '전체' }} <span>{{ total }}</span>
                 </button>
-              </h2>
-              <div v-show="open === i" :id="`fq-a-${i}`" class="fq-a" role="region" :aria-labelledby="`fq-q-${i}`">
-                <p>{{ String(item.answer).trim() }}</p>
+                <button
+                  v-for="cat in categories"
+                  :key="cat.id"
+                  type="button"
+                  class="fq-cat"
+                  :class="{ active: active === cat.id }"
+                  :aria-pressed="active === cat.id"
+                  @click="select(cat.id)"
+                >
+                  {{ cat.title }} <span>{{ cat.items.length }}</span>
+                </button>
               </div>
+              <p v-if="q" class="fq-result" aria-live="polite">
+                {{ locale === 'en' ? `${matchCount} result${matchCount === 1 ? '' : 's'} for "${query.trim()}"` : `"${query.trim()}" 검색 결과 ${matchCount}개` }}
+              </p>
             </div>
+
+            <p v-if="!visible.length" class="fq-empty">
+              {{ locale === 'en' ? 'No matching questions. Try another word, or ask us directly.' : '일치하는 질문이 없습니다. 다른 단어로 검색하시거나 직접 문의해 주세요.' }}
+            </p>
+
+            <section v-for="cat in visible" :id="cat.id" :key="cat.id" class="fq-group">
+              <h2 class="fq-group-title">{{ cat.title }}</h2>
+              <div class="fq-list">
+                <div v-for="item in cat.items" :key="item.key" class="fq-item" :class="{ open: open === item.key }">
+                  <h3>
+                    <button
+                      :id="`fq-q-${item.key}`"
+                      type="button"
+                      class="fq-q"
+                      :aria-expanded="open === item.key"
+                      :aria-controls="`fq-a-${item.key}`"
+                      @click="open = open === item.key ? null : item.key"
+                    >
+                      <span class="fq-num">Q{{ item.n }}</span>
+                      <span class="fq-q-text">{{ item.q }}</span>
+                      <ChevronDown :size="20" class="fq-chev" aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <div v-show="open === item.key" :id="`fq-a-${item.key}`" class="fq-a" role="region" :aria-labelledby="`fq-q-${item.key}`">
+                    <p>{{ item.a }}</p>
+                    <router-link v-if="item.link" :to="lp(item.link)" class="fq-more">
+                      {{ locale === 'en' ? 'Read the full guide →' : '관련 가이드 자세히 보기 →' }}
+                    </router-link>
+                  </div>
+                </div>
+              </div>
+            </section>
           </div>
 
           <aside class="fq-side">
@@ -57,26 +100,60 @@
 </template>
 
 <script>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ChevronDown } from 'lucide-vue-next';
+import { ChevronDown, Search } from 'lucide-vue-next';
 import MainLayout from '../layouts/MainLayout.vue';
 import PageHero from '../components/common/PageHero.vue';
 import { guidesList } from '../data/landing';
+import { faqCategories } from '../data/faq';
 import { useLocalePath } from '../composables/useLocalePath';
 
 export default {
   name: 'FAQ',
-  components: { MainLayout, PageHero, ChevronDown },
+  components: { MainLayout, PageHero, ChevronDown, Search },
   setup() {
-    const { locale, tm, rt } = useI18n();
+    const { locale } = useI18n();
     const { lp } = useLocalePath();
-    const open = ref(0);
-    const items = computed(() =>
-      (tm('faq.items') || []).map((it) => ({ question: rt(it.question), answer: rt(it.answer) })),
-    );
+    const categories = computed(() => {
+      let n = 0;
+      return faqCategories(locale.value).map((cat) => ({
+        ...cat,
+        items: cat.items.map((it, i) => ({ ...it, n: ++n, key: `${cat.id}-${i}` })),
+      }));
+    });
+    const total = computed(() => categories.value.reduce((sum, c) => sum + c.items.length, 0));
+    const active = ref('all');
+    const query = ref('');
+    const q = computed(() => query.value.trim().toLowerCase());
+    // 검색어가 있으면 카테고리와 관계없이 전체에서 찾는다.
+    const visible = computed(() => {
+      if (q.value) {
+        return categories.value
+          .map((cat) => ({
+            ...cat,
+            items: cat.items.filter((it) => it.q.toLowerCase().includes(q.value) || it.a.toLowerCase().includes(q.value)),
+          }))
+          .filter((cat) => cat.items.length);
+      }
+      return active.value === 'all' ? categories.value : categories.value.filter((c) => c.id === active.value);
+    });
+    const matchCount = computed(() => visible.value.reduce((sum, c) => sum + c.items.length, 0));
+    const open = ref(`${faqCategories(locale.value)[0].id}-0`);
     const guides = computed(() => guidesList(locale.value));
-    return { locale, lp, open, items, guides };
+    const select = (id) => {
+      active.value = id;
+      query.value = '';
+      const cat = categories.value.find((c) => c.id === id);
+      open.value = cat ? cat.items[0].key : null;
+      const url = id === 'all' ? location.pathname + location.search : `#${id}`;
+      history.replaceState(history.state, '', url);
+    };
+    onMounted(() => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (categories.value.some((c) => c.id === id)) select(id);
+    });
+    return { locale, lp, open, categories, visible, total, active, query, q, matchCount, guides, select };
   },
 };
 </script>
@@ -92,6 +169,53 @@ export default {
   align-items: start;
 }
 
+.fq-main { display: grid; gap: 2.5rem; min-width: 0; }
+.fq-tools { display: grid; gap: 1rem; }
+.fq-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--muted);
+}
+.fq-search:focus-within { border-color: var(--navy-600); }
+.fq-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.fq-result { font-size: 0.9rem; color: var(--muted); }
+.fq-empty { padding: 2rem 1.25rem; border: 1px dashed var(--line); border-radius: var(--radius); background: #fff; color: var(--body); text-align: center; }
+.fq-cats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.fq-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.fq-cat { cursor: pointer; font-family: inherit; line-height: 1.4; }
+.fq-cat:hover { border-color: var(--navy-600); color: var(--navy-600); }
+.fq-cat.active { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+.fq-cat.active span { color: var(--gold-500); }
+.fq-cat span { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.fq-group { scroll-margin-top: 96px; }
+.fq .fq-group-title { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin-bottom: 0.9rem; }
 .fq-list { display: grid; gap: 0.75rem; }
 .fq-item {
   background: #fff;
@@ -103,7 +227,7 @@ export default {
 }
 .fq-item.open { border-color: var(--navy-100); }
 
-.fq-item h2 { font-size: inherit; }
+.fq-item h3 { font-size: inherit; margin: 0; }
 .fq-q {
   display: flex;
   align-items: center;
@@ -138,6 +262,7 @@ export default {
 
 .fq-a { padding: 0 1.25rem 1.3rem calc(1.25rem + 38px + 0.9rem); }
 .fq-a p { white-space: pre-line; color: var(--body); font-size: 0.95rem; line-height: 1.8; }
+.fq-more { display: inline-block; margin-top: 0.75rem; font-size: 0.9rem; font-weight: 700; color: var(--navy-600); }
 
 .fq-side { display: grid; gap: 1rem; position: sticky; top: 96px; }
 .fq-box { padding: 1.5rem; border-radius: var(--radius); background: var(--navy-900); color: #fff; }
