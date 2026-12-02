@@ -49,7 +49,7 @@ export default {
           'CFC의 미국 주주는 법인이 이익을 배당하지 않아도 일부 금액을 본인 소득에 포함해 미국에 신고해야 할 수 있습니다.',
           { list: [
             '섹션 951(a)에 따른 포함액(Subpart F 소득 등)',
-            'GILTI(Global Intangible Low-Taxed Income, 섹션 951A) — Form 8992로 계산합니다.',
+            'NCTI(Net CFC Tested Income, 옛 GILTI, 섹션 951A) — Form 8992로 계산합니다. 2026년에 시작하는 과세연도부터 NCTI로 바뀌었고, 그 전 연도는 GILTI입니다.',
           ] },
           { callout: { tone: 'info', text: '개인 등 법인이 아닌 미국 주주 중 일부는 섹션 962에 따라 섹션 951(a) 금액에 대해 법인세율로 과세받는 선택을 할 수 있습니다. 유리한지는 한국 법인세와 향후 배당 계획을 놓고 따로 계산해야 합니다.' } },
         ],
@@ -71,7 +71,7 @@ export default {
           { table: {
             headers: ['신고', '내용'],
             rows: [
-              ['Form 8992', 'GILTI 포함액 계산'],
+              ['Form 8992', 'NCTI(옛 GILTI) 포함액 계산'],
               ['Form 8938 (FATCA)', '다른 서식(Form 5471 등)에 이미 보고한 자산은 Form 8938에 상세히 다시 적지 않고, 보고한 서식만 표시'],
               ['Form 926', '외국 법인에 현금을 이전한 직후 지분이 10% 이상이거나, 12개월간 이전한 현금이 USD 100,000을 넘는 경우 등'],
               ['Form 1116', '한국에서 낸 세금에 대한 외국납부세액공제'],
@@ -103,7 +103,7 @@ export default {
     faq: [
       {
         q: '한국 법인에서 이익을 배당하지 않았는데도 미국 세금이 나오나요?',
-        a: '법인이 CFC에 해당하면 섹션 951(a) 포함액이나 GILTI로 일부 이익이 미국 주주 소득에 포함될 수 있습니다. 실제 세금은 한국 법인세, 섹션 962 선택 여부 등에 따라 달라집니다.',
+        a: '법인이 CFC에 해당하면 섹션 951(a) 포함액이나 NCTI(옛 GILTI)로 일부 이익이 미국 주주 소득에 포함될 수 있습니다. 실제 세금은 한국 법인세, 섹션 962 선택 여부 등에 따라 달라집니다.',
       },
       {
         q: '지분이 10% 미만이면 신고하지 않아도 되나요?',
@@ -171,7 +171,7 @@ export default {
           'U.S. shareholders of a CFC may have to include amounts in their own income even when nothing is distributed:',
           { list: [
             'Section 951(a) amounts (such as Subpart F income)',
-            'GILTI (global intangible low-taxed income, section 951A), figured on Form 8992',
+            'NCTI (net CFC tested income, formerly GILTI, section 951A; renamed for tax years beginning after December 31, 2025), figured on Form 8992',
           ] },
           { callout: { tone: 'info', text: 'Certain noncorporate U.S. shareholders may elect under section 962 to be taxed at corporate rates on section 951(a) amounts. Whether it helps depends on Korean corporate tax and future dividend plans.' } },
         ],
@@ -193,7 +193,7 @@ export default {
           { table: {
             headers: ['Filing', 'What it covers'],
             rows: [
-              ['Form 8992', 'Computing the GILTI inclusion'],
+              ['Form 8992', 'Computing the NCTI (formerly GILTI) inclusion'],
               ['Form 8938 (FATCA)', 'Assets already reported on another form (such as Form 5471) are not detailed again; you identify the form instead'],
               ['Form 926', 'Cash transferred to a foreign corporation if you hold 10% or more right after, or transfers exceed USD 100,000 in 12 months, among other cases'],
               ['Form 1116', 'Foreign Tax Credit for tax paid in Korea'],
@@ -225,7 +225,7 @@ export default {
     faq: [
       {
         q: 'My Korean company paid no dividend. Can I still owe U.S. tax?',
-        a: 'If it is a CFC, some profit can be included in your income as a section 951(a) amount or GILTI. The result depends on Korean corporate tax and whether you make a section 962 election.',
+        a: 'If it is a CFC, some profit can be included in your income as a section 951(a) amount or NCTI (formerly GILTI). The result depends on Korean corporate tax and whether you make a section 962 election.',
       },
       {
         q: 'Do I need to file if I own less than 10%?',
