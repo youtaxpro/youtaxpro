@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0b2d63" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- JS가 실행되는 브라우저에서는 검색엔진용 정적 본문(.prerender)을 숨겨 깜빡임을 막는다 -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- GitHub Pages SPA: 404.html이 인코딩한 경로를 원래 URL로 복원 -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) { return s.replace(/~and~/g, '&'); })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+
+    <!-- 기본 canonical / hreflang (라우터·빌드 스크립트가 페이지별로 갱신) -->
+    <link rel="canonical" href="https://youtaxpro.com/en/fbar/" />
+
+
+
+
+    <!-- Google Analytics 4 (gtag.js) — SPA이므로 page_view는 라우터가 수동 전송 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MNGEZH3G30"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-MNGEZH3G30', { send_page_view: false });
+    </script>
+
+    <!-- SEO 핵심 메타태그: Title (55자) - 키워드 앞 배치 -->
+    <title>FBAR & FATCA Guide for Americans in Korea | Berkeley U.S. Tax Advisors</title>
+
+    <!-- 기본 메타태그 (Google 검색 결과용) -->
+    <meta name="title" content="FBAR & FATCA Guide for Americans in Korea | Berkeley U.S. Tax Advisors">
+    <meta name="description" content="FBAR (FinCEN Form 114) is required if your foreign accounts exceed USD 10,000 at any point in the year. Which Korean accounts count, maximum value and exchange rate, deadlines, penalties, and how Form 8938 differs.">
+    
+    <!-- 키워드 메타태그 추가 (SEO 보강) -->
+    <meta name="keywords" content="미국세무, 미국세무 상담, 미국세금 신고, 미국 세금 신고 대행, FBAR 신고, PFIC 세금, Exit Tax 상담, 한국 거주 미국인 세금, 미국 영주권자 세금, FATCA 신고, 해외주식 미국세금, Form 3520 증여 상속, 한국 부동산 미국 양도세, 2027 미국 세금신고 기한">
+    
+    <!-- Robots: 인덱싱 허용 -->
+    <meta name="robots" content="index, follow">
+
+    <!-- 검색엔진 사이트 소유확인 -->
+    <meta name="naver-site-verification" content="afde3527e9db939408f75712b282119d73444dc1" />
+    
+    <!-- 지역 타겟팅 (한국·미국 교민) -->
+    <meta name="geo.region" content="KR">
+    <meta name="geo.placename" content="서울">
+    
+<!-- Open Graph (기존 preview-image.jpg 사용) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youtaxpro.com/en/fbar/">
+<meta property="og:title" content="FBAR & FATCA Guide for Americans in Korea | Berkeley U.S. Tax Advisors">
+<meta property="og:description" content="FBAR (FinCEN Form 114) is required if your foreign accounts exceed USD 10,000 at any point in the year. Which Korean accounts count, maximum value and exchange rate, deadlines, penalties, and how Form 8938 differs.">
+<meta property="og:image" content="https://youtaxpro.com/preview-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Berkeley U.S. Tax Advisors">
+
+<!-- Twitter Card (동일 이미지 사용) -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://youtaxpro.com/en/fbar/">
+<meta name="twitter:title" content="FBAR & FATCA Guide for Americans in Korea | Berkeley U.S. Tax Advisors">
+<meta name="twitter:description" content="FBAR (FinCEN Form 114) is required if your foreign accounts exceed USD 10,000 at any point in the year. Which Korean accounts count, maximum value and exchange rate, deadlines, penalties, and how Form 8938 differs.">
+<meta name="twitter:image" content="https://youtaxpro.com/preview-image.jpg">
+    
+    <!-- 본문 글꼴: Pretendard (동적 서브셋, 비차단 로딩) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    </noscript>
+
+    <!-- Schema.org JSON-LD (구조화 데이터: 신뢰도↑) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AccountingService",
+      "@id": "https://youtaxpro.com/#business",
+      "name": "Berkeley U.S. Tax Advisors",
+      "alternateName": "주식회사 버클리유에스택스어드바이저",
+      "description": "한국 거주 미국 시민권자·영주권자를 위한 미국세무·미국세금 신고 전문. 캘리포니아 CPA가 FBAR·FATCA·PFIC·Exit Tax·해외자산 신고와 이중과세를 처리합니다.",
+      "url": "https://youtaxpro.com",
+      "telephone": "+82-10-5909-4868",
+      "faxNumber": "+82-2-6280-1040",
+      "email": "amy@youtaxpro.com",
+      "priceRange": "₩₩",
+      "image": "https://youtaxpro.com/preview-image.jpg",
+      "logo": "https://youtaxpro.com/berk.png",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "삼성로 573, 201호 (삼성중앙역 9호선 6번 출구)",
+        "addressLocality": "강남구",
+        "addressRegion": "서울특별시",
+        "postalCode": "06154",
+        "addressCountry": "KR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 37.514198,
+        "longitude": 127.051695
+      },
+      "hasMap": "https://maps.google.com/?q=573+Samseong-ro,+Gangnam-gu,+Seoul",
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      }],
+      "areaServed": [
+        { "@type": "Country", "name": "대한민국" },
+        { "@type": "Country", "name": "미국" }
+      ],
+      "knowsLanguage": ["ko", "en"],
+      "sameAs": [
+        "https://blog.naver.com/berkeleytax",
+        "https://berkeleytax.tistory.com/",
+        "https://www.instagram.com/berkyustax/"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "임아름",
+        "jobTitle": "미국공인회계사 (캘리포니아주)",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" }
+      },
+      "knowsAbout": [
+        "IRS Form 1040",
+        "FBAR (FinCEN Form 114)",
+        "Form 8938 (FATCA)",
+        "PFIC",
+        "Exit Tax",
+        "Streamlined Filing Compliance Procedures",
+        "Foreign Earned Income Exclusion",
+        "Foreign Tax Credit"
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-dAMQNX_z.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bvik0P27.css">
+    <link rel="alternate" hreflang="ko" href="https://youtaxpro.com/fbar/" />
+    <link rel="alternate" hreflang="en" href="https://youtaxpro.com/en/fbar/" />
+    <link rel="alternate" hreflang="x-default" href="https://youtaxpro.com/fbar/" />
+    <meta property="og:locale" content="en_US" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does each account have to exceed USD 10,000?","acceptedAnswer":{"@type":"Answer","text":"No. The test is the combined maximum value of all your foreign financial accounts during the year. If the total exceeds USD 10,000, you report every account, including small ones."}},{"@type":"Question","name":"Do I owe more tax by filing an FBAR?","acceptedAnswer":{"@type":"Answer","text":"No. The FBAR is a disclosure of account information and no tax is computed on it. Interest, dividends and other income from the accounts are reported separately on your income tax return."}},{"@type":"Question","name":"Do I report my Korean apartment on the FBAR?","acceptedAnswer":{"@type":"Answer","text":"Directly held real estate is not reported on the FBAR or on Form 8938. Accounts that receive rent or sale proceeds are reportable."}},{"@type":"Question","name":"I filed an FBAR. Do I also need Form 8938?","acceptedAnswer":{"@type":"Answer","text":"If you exceed its thresholds, you file both. The two reports go to different agencies and have different thresholds and covered assets."}},{"@type":"Question","name":"Who reports a joint account held by spouses?","acceptedAnswer":{"@type":"Answer","text":"Generally each spouse reports it. If all foreign accounts are jointly owned and FinCEN Form 114a has been signed, one spouse’s FBAR can cover both."}},{"@type":"Question","name":"I have not filed FBARs for several years. What should I do?","acceptedAnswer":{"@type":"Answer","text":"If your income reporting was correct and only FBARs were missed, consider the delinquent FBAR submission route. If income was also unreported, consider the Streamlined procedures. The right route depends on your facts, so confirm with a professional before submitting."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"FBAR (Foreign Account Reporting) & FATCA Guide","description":"FBAR (FinCEN Form 114) is required if your foreign accounts exceed USD 10,000 at any point in the year. Which Korean accounts count, maximum value and exchange rate, deadlines, penalties, and how Form 8938 differs.","inLanguage":"en","mainEntityOfPage":"https://youtaxpro.com/en/fbar/","image":"https://youtaxpro.com/preview-image.jpg","dateModified":"2026-11-12T00:00:00+09:00","author":{"@type":"Person","name":"Ahreum Im, CPA","jobTitle":"Certified Public Accountant (California)","@id":"https://youtaxpro.com/about/#person","url":"https://youtaxpro.com/en/about/"},"publisher":{"@id":"https://youtaxpro.com/#business"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://youtaxpro.com/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://youtaxpro.com/en/guides/"},{"@type":"ListItem","position":3,"name":"FBAR (Foreign Account Reporting) & FATCA Guide","item":"https://youtaxpro.com/en/fbar/"}]}</script>
+  </head>
+  <body>
+    <div id="app"><div class="prerender"><h1>FBAR (Foreign Account Reporting) &amp; FATCA Guide</h1><p>The FBAR (FinCEN Form 114) is a report U.S. citizens, green card holders and other U.S. persons must file when their foreign financial accounts total more than USD 10,000 at any time during the year. It is a disclosure, not a tax, and Korean bank, brokerage and insurance accounts can all count.</p><h2>What the FBAR is</h2><p>The FBAR (Report of Foreign Bank and Financial Accounts) is an annual report filed with FinCEN, a bureau of the U.S. Treasury. It is separate from your income tax return (Form 1040) and is not attached to it.</p><ul><li>You report the existence of each account and its maximum value during the year. No tax is due with the FBAR itself.</li><li>You must file whether or not the accounts produced taxable income.</li><li>Penalties can apply for not filing even when no tax is owed.</li></ul><h2>Who must file</h2><p>You must file an FBAR if both of these apply:</p><ul><li>You are a U.S. person: a citizen, a green card holder or other U.S. tax resident, or a U.S. corporation, partnership, LLC, trust or estate</li><li>You have a financial interest in, or signature authority over, financial accounts outside the United States whose combined value exceeded USD 10,000 at any time during the year</li></ul><p><strong>The USD 10,000 test applies to all foreign accounts combined, not to each account. Once the total is over the threshold, every account is reported, including small ones.</strong></p><p>Accounts you do not own but can sign on, such as a parent’s account you hold authority over or an employer’s account, can also be reportable.</p><h2>Which Korean accounts count</h2><table><tr><th>Asset</th><th>FBAR reporting</th></tr><tr><td>Bank deposits, installment savings, foreign-currency deposits</td><td>Reportable</td></tr><tr><td>Brokerage accounts holding stocks, bonds or ETFs</td><td>Reportable (at the account level)</td></tr><tr><td>Mutual funds</td><td>Reportable</td></tr><tr><td>Life insurance or annuity policies with a cash value</td><td>Reportable</td></tr><tr><td>Retirement pension (DC, IRP) and pension savings accounts</td><td>Generally reportable</td></tr><tr><td>Korean real estate held directly</td><td>Not reportable</td></tr><tr><td>Cash, precious metals or art held directly</td><td>Not reportable</td></tr><tr><td>Social-security-type benefits such as the National Pension</td><td>Not reportable</td></tr><tr><td>Unlisted shares held directly, outside a financial account</td><td>Not reportable (may be reportable on Form 8938)</td></tr></table><p>Real estate itself is not reported, but a returned jeonse deposit or sale proceeds sitting in an account count toward that account’s maximum value.</p><h2>Maximum value and exchange rate</h2><ul><li>For each account, find the highest balance during the year in Korean won, using statements or a balance certificate.</li><li>Convert it to U.S. dollars at the Treasury Reporting Rate of Exchange for the last day of that year.</li><li>Add the maximum values of all accounts to test the USD 10,000 threshold.</li></ul><p><strong>If transfers between accounts cause the same money to appear in more than one account’s maximum, you still report each account’s own maximum. The test uses the highest balance during the year, not the year-end balance.</strong></p><h2>Deadline and how to file</h2><ul><li>The FBAR is due April 15 of the following year, with an automatic extension to October 15. No extension request is needed.</li><li>File electronically through FinCEN’s BSA E-Filing System. Paper filing requires prior approval from FinCEN.</li><li>If spouses jointly own all their foreign accounts and have signed FinCEN Form 114a, one spouse’s FBAR can cover both.</li><li>A tax professional filing on your behalf is also authorized with Form 114a, which you keep and do not submit.</li></ul><p>Keep records showing the account name, account number, the institution’s name and address, the account type and the maximum value for five years from the FBAR due date.</p><h2>Penalties for not filing</h2><table><tr><th>Type</th><th>Maximum civil penalty</th><th>Basis</th></tr><tr><td>Non-willful violation</td><td>USD 16,536</td><td>Per report (per year). The U.S. Supreme Court’s 2023 Bittner decision confirmed it applies per report, not per account</td></tr><tr><td>Willful violation</td><td>The greater of USD 165,353 or 50% of the account balance</td><td>Per violation. Criminal penalties can also apply</td></tr></table><ul><li>The maximums are adjusted for inflation each year.</li><li>A non-willful penalty may not be imposed if there was reasonable cause and the account balance was properly reported.</li><li>Whether a penalty is asserted, and how much, depends on the facts and is decided by the IRS.</li></ul><h2>FBAR versus FATCA (Form 8938)</h2><p>Form 8938, required under FATCA, is a separate obligation. Filing an FBAR does not satisfy Form 8938, and the reverse is also true.</p><table><tr><th>Item</th><th>FBAR (FinCEN Form 114)</th><th>Form 8938</th></tr><tr><td>Filed with</td><td>FinCEN (BSA E-Filing)</td><td>The IRS, attached to Form 1040</td></tr><tr><td>Threshold</td><td>Over USD 10,000 combined at any time in the year</td><td>Depends on residence and filing status (see below)</td></tr><tr><td>What is covered</td><td>Foreign financial accounts</td><td>Foreign financial accounts plus foreign financial assets held outside an account, such as directly held stock or partnership interests</td></tr><tr><td>Signature-authority-only accounts</td><td>Included</td><td>Not included</td></tr><tr><td>Due date</td><td>April 15, automatically extended to October 15</td><td>Same as the income tax return, including extensions</td></tr><tr><td>Failure-to-file penalty</td><td>See the penalty table above</td><td>USD 10,000, plus up to USD 50,000 for continued failure after IRS notice</td></tr></table><p>The Form 8938 thresholds are:</p><table><tr><th>Filer</th><th>Last day of year</th><th>Any time in year</th></tr><tr><td>Living abroad (including Korea), single or married filing separately</td><td>Over USD 200,000</td><td>Over USD 300,000</td></tr><tr><td>Living abroad (including Korea), married filing jointly</td><td>Over USD 400,000</td><td>Over USD 600,000</td></tr><tr><td>Living in the U.S., single or married filing separately</td><td>Over USD 50,000</td><td>Over USD 75,000</td></tr><tr><td>Living in the U.S., married filing jointly</td><td>Over USD 100,000</td><td>Over USD 150,000</td></tr></table><h2>If you missed past years</h2><ul><li>If all income from the accounts was reported on your tax returns and only the FBAR was missed, you can file it late electronically with an explanation (the Delinquent FBAR Submission Procedures).</li><li>If interest, dividends or other income from the accounts was also left off your returns, consider the Streamlined procedures. Taxpayers living in Korea who qualify can catch up with no penalty.</li><li>It matters to act before the IRS contacts you or opens an examination.</li></ul><h2>FAQ</h2><h3>Does each account have to exceed USD 10,000?</h3><p>No. The test is the combined maximum value of all your foreign financial accounts during the year. If the total exceeds USD 10,000, you report every account, including small ones.</p><h3>Do I owe more tax by filing an FBAR?</h3><p>No. The FBAR is a disclosure of account information and no tax is computed on it. Interest, dividends and other income from the accounts are reported separately on your income tax return.</p><h3>Do I report my Korean apartment on the FBAR?</h3><p>Directly held real estate is not reported on the FBAR or on Form 8938. Accounts that receive rent or sale proceeds are reportable.</p><h3>I filed an FBAR. Do I also need Form 8938?</h3><p>If you exceed its thresholds, you file both. The two reports go to different agencies and have different thresholds and covered assets.</p><h3>Who reports a joint account held by spouses?</h3><p>Generally each spouse reports it. If all foreign accounts are jointly owned and FinCEN Form 114a has been signed, one spouse’s FBAR can cover both.</p><h3>I have not filed FBARs for several years. What should I do?</h3><p>If your income reporting was correct and only FBARs were missed, consider the delinquent FBAR submission route. If income was also unreported, consider the Streamlined procedures. The right route depends on your facts, so confirm with a professional before submitting.</p><h2>Related guides</h2><ul><li><a href="/en/tax-calendar/">2027 U.S. Tax Calendar and Key Amounts</a> — Deadlines for U.S. returns filed in 2027 (tax year 2026), plus key amounts: standard deduction, FEIE, gift exclusions and more.</li><li><a href="/en/feie/">Foreign Earned Income Exclusion (FEIE): A Practical Guide</a> — Exclude a capped amount of foreign earned income from U.S. tax if you work abroad. Form 2555.</li><li><a href="/en/exit-tax/">U.S. Exit Tax (Expatriation Tax): A Practical Guide</a> — Renouncing citizenship or a long-term green card can trigger a mark-to-market tax on worldwide assets. Form 8854.</li><li><a href="/en/pfic/">PFIC (Foreign Fund Taxation): A Practical Guide</a> — Most Korean funds and ETFs are PFICs — annual Form 8621, with a harsh §1291 regime absent an election.</li><li><a href="/en/itin/">ITIN (Individual Taxpayer Identification Number): Application Guide</a> — A taxpayer ID for people who need to file U.S. tax but cannot get an SSN. Applied for with Form W-7.</li><li><a href="/en/gift-inheritance/">Gifts and Inheritances from Korea: U.S. Reporting (Form 3520)</a> — Gifts and inheritances from Korean family are not U.S. income, but over USD 100,000 a year they must be reported on Form 3520.</li><li><a href="/en/korea-real-estate/">Selling Korean Real Estate: U.S. Tax Guide</a> — Selling Korean real estate is reportable in the U.S. even when Korea exempts it. The home-sale exclusion, exchange rates and the Foreign Tax Credit.</li><li><a href="/en/fbar/">FBAR (Foreign Account Reporting) &amp; FATCA Guide</a> — FBAR (FinCEN 114) is required if foreign accounts exceed USD 10,000 at any point in the year. FATCA (Form 8938) is separate.</li><li><a href="/en/streamlined/">Streamlined Filing Compliance Procedures: A Guide</a> — The IRS relief program for past FBAR/FATCA non-filers. Non-willful violators abroad face a 0% penalty.</li><li><a href="/en/fatca/">FATCA Reporting Guide (Form 8938)</a> — Form 8938 is attached to your tax return when foreign financial assets exceed the threshold. Thresholds for Korea residents, covered assets and penalties.</li><li><a href="/en/child-tax-credit/">Child Tax Credit for Americans in Korea</a> — Living in Korea, you can still claim up to $2,200 per U.S.-citizen child, with up to $1,700 per child paid out as a refund.</li><li><a href="/en/nonresident-spouse/">U.S. Tax Filing When Only One Spouse Is American</a> — When only one spouse is a U.S. citizen or green card holder: separate return, the joint-filing election, or head of household.</li><li><a href="/en/korean-corporation/">U.S. Tax for Americans Who Own a Korean Company (Form 5471)</a> — U.S. citizens and green card holders owning 10% or more of a Korean company must file Form 5471. Penalties start at $10,000 a year.</li><li><a href="/en/tax-extension/">U.S. Tax Filing Extensions for Americans Abroad (June, October, December)</a> — Taxpayers abroad get an automatic extension to June 15 and can extend to October 15 with Form 4868. Interest still runs from April 15.</li></ul><h2>Contact</h2><p>Berkeley U.S. Tax Advisors Co., Ltd. · Ste 201, 573 Samseong-ro, Gangnam-gu, Seoul (Exit 6 of Samseong Jungang Station on Line 9) · <a href="tel:+821059094868">010-5909-4868</a> · <a href="mailto:amy@youtaxpro.com">amy@youtaxpro.com</a></p><p><a href="/en/">Home</a> · <a href="/en/about/">About the CPA</a> · <a href="/en/services/">Services</a> · <a href="/en/guides/">Guides</a> · <a href="/en/faq/">FAQ</a> · <a href="/en/contactus/">Contact</a> · <a href="https://berkeleytax.tistory.com/">Tistory Blog</a> · <a href="https://blog.naver.com/berkeleytax">Naver Blog</a> · <a href="https://www.instagram.com/berkyustax/">Instagram</a></p></div></div>
+  </body>
+</html>

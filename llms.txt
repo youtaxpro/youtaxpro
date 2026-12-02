@@ -1,0 +1,80 @@
+# Berkeley U.S. Tax Advisors (버클리유에스택스어드바이저)
+
+> U.S. tax filing for American citizens and green card holders living in Korea, handled by a California CPA in Gangnam, Seoul. 한국 거주 미국 시민권자·영주권자를 위한 미국 세금 신고 전문 사무소입니다.
+
+- CPA: Ahreum Im (임아름), Certified Public Accountant (California); AICPA and CalCPA member; 10+ years in U.S. individual tax; 5,000+ individual returns prepared
+- Office: Ste 201, 573 Samseong-ro, Gangnam-gu, Seoul (Exit 6 of Samseong Jungang Station on Line 9)
+- Phone: +82-10-5909-4868 · Email: amy@youtaxpro.com
+- Languages: Korean, English
+- Fees are quoted after a consultation, before work begins. They are not published on the site.
+- Content is general information, not tax advice. Each guide lists its IRS or FinCEN sources.
+
+## Services (Korean)
+
+- [미국세무·미국세금 서비스 안내](https://youtaxpro.com/services/): 소득세 신고, FBAR·FATCA, Streamlined, 수정 신고, IRS 통지서 대응까지 캘리포니아 CPA의 미국세무·미국세금 서비스.
+- [미국 소득세 신고 대행 (Form 1040)](https://youtaxpro.com/tax-return/): 한국 거주 미국 시민권자·영주권자의 Form 1040 신고 대행. 한국 소득 반영, 이중과세 방지, 해외자산 보고까지 CPA가 처리.
+- [FATCA 신고 가이드 (Form 8938)](https://youtaxpro.com/fatca/): 해외 금융자산이 기준을 넘으면 Form 8938 제출 의무. 한국 거주자 기준 금액, 대상 자산, 벌금, FBAR와의 차이를 정리.
+- [미국 세금 수정 신고 (Form 1040-X)](https://youtaxpro.com/amended-return/): 제출한 미국 세금신고서의 누락·오류를 Form 1040-X로 정정. 환급 청구 기한 3년, 해외 소득 누락 시 주의점 정리.
+- [IRS 통지서·세무조사 대응](https://youtaxpro.com/irs-notice/): CP2000 등 IRS 통지서의 의미와 대응 기한, 세무조사 종류, 벌금 감면 요청 방법. 캘리포니아 CPA가 대리 대응합니다.
+- [비거주 외국인 미국 세금 신고 (1040-NR)](https://youtaxpro.com/nonresident/): 미국 부동산 임대·매각 등 미국 원천소득이 있는 한국 거주자의 Form 1040-NR 신고. FIRPTA 15% 환급과 ITIN 안내.
+
+## Tax guides (Korean)
+
+- [미국세금 가이드 모음](https://youtaxpro.com/guides/): FEIE, 국적포기세, PFIC, ITIN, FBAR, Streamlined 등 한국 거주 미국인을 위한 미국세금 가이드 모음.
+- [ITIN 신청 가이드 (Form W-7)](https://youtaxpro.com/itin/): SSN이 없는 배우자·부양가족의 ITIN 신청. Form W-7 제출 경로, 여권 인증, 만료·갱신까지 캘리포니아 CPA가 정리.
+- [해외근로소득 공제(FEIE) 가이드](https://youtaxpro.com/feie/): 해외 거주 미국 시민권자·영주권자의 FEIE 요건, 연도별 한도, Form 2555 신청법, 외국납부세액공제와의 선택 기준.
+- [국적포기세(Exit Tax) 가이드](https://youtaxpro.com/exit-tax/): 미국 시민권 포기·영주권 반납 시 covered expatriate 판정, 간주매각 과세, Form 8854, 한국 자산 평가 정리.
+- [PFIC 가이드](https://youtaxpro.com/pfic/): 한국 펀드·ETF·리츠는 대부분 PFIC입니다. Form 8621 신고, 초과분배 과세, QEF·시가평가 선택을 CPA가 정리.
+- [2027년 미국 세금신고 일정·기준 금액](https://youtaxpro.com/tax-calendar/): 2027년 미국 세금신고 마감일(4월 15일, 해외 거주자 6월 15일, 10월 15일)과 표준공제·FEIE·증여 면제액 정리.
+- [한국 증여·상속 미국 신고 (Form 3520)](https://youtaxpro.com/gift-inheritance/): 한국 부모님께 받은 증여·상속은 연 10만 달러 초과 시 Form 3520 보고 의무. 미보고 벌금, 취득가액, 면제액 정리.
+- [한국 부동산 매각과 미국 세금](https://youtaxpro.com/korea-real-estate/): 한국에서 비과세인 아파트 매각도 미국에는 양도차익 신고 대상. 주택 양도 공제, 환율 환산, 외국납부세액공제 정리.
+- [FBAR·FATCA 신고 가이드](https://youtaxpro.com/fbar/): 해외 계좌 합계가 연중 1만 달러를 넘으면 FBAR 신고 의무. 대상 한국 계좌, 환율 계산, 기한, 벌금, Form 8938 차이.
+- [Streamlined 간소화 절차 가이드](https://youtaxpro.com/streamlined/): 해외 계좌·소득 미신고자를 위한 IRS 공식 절차. 해외 거주자는 벌금 없이 3년치 신고서와 6년치 FBAR로 정리할 수 있습니다.
+- [자녀 세액공제(CTC) 환급 가이드](https://youtaxpro.com/child-tax-credit/): 한국 거주 미국인도 자녀 1명당 최대 $2,200 공제, $1,700까지 환급. FEIE를 쓰면 환급이 막히는 이유와 요건 정리.
+- [배우자가 외국인일 때 미국 세금 신고](https://youtaxpro.com/nonresident-spouse/): 배우자 중 한 명만 미국인일 때 별도 신고, 세대주 신고, 공동 신고 선택의 장단점과 주의할 점을 정리했습니다.
+- [한국 법인 대표의 미국 세금(Form 5471)](https://youtaxpro.com/korean-corporation/): 한국 법인 지분 10% 이상 미국인은 Form 5471 보고 의무. 배당 전 과세(GILTI), 벌금, 누락분 정리 방법.
+- [미국 세금 신고 연장 가이드(해외 거주자)](https://youtaxpro.com/tax-extension/): 해외 거주자는 6월 15일 자동 연장, Form 4868로 10월 15일까지. 이자·가산세와 12월 추가 연장 방법.
+
+## About and contact (Korean)
+
+- [임아름 CPA 프로필](https://youtaxpro.com/about/): 캘리포니아주 미국공인회계사 임아름. UC Berkeley 졸업, H&R Block 10년, 개인 세무 신고 5,000건 이상의 미국 세무 경력.
+- [미국세금 자주 묻는 질문(FAQ)](https://youtaxpro.com/faq/): 신고 의무·마감일, FBAR·FATCA·PFIC, 이중과세·자녀세액공제, 미신고·벌금, 한국 부동산·증여, 시민권 포기까지 한국·미국 거주자가 많이 묻는 미국세금 질문 60여 개.
+- [상담 문의·오시는 길](https://youtaxpro.com/contactus/): 서울 강남 삼성로 사무실 위치와 전화·이메일·영업시간 안내. 한국에서 미국세금 상담을 받아보세요.
+
+## Services (English)
+
+- [U.S. Tax Services for Americans in Korea](https://youtaxpro.com/en/services/): Income tax returns, FBAR and FATCA, Streamlined procedures, amended returns and IRS notices: U.S. tax services from a California CPA in Seoul.
+- [U.S. Income Tax Return Preparation (Form 1040)](https://youtaxpro.com/en/tax-return/): Form 1040 preparation for U.S. citizens and green card holders in Korea: Korean income, double-tax relief and foreign asset reporting.
+- [FATCA Reporting Guide (Form 8938)](https://youtaxpro.com/en/fatca/): Form 8938 is required when foreign financial assets exceed the threshold. Thresholds for Korea residents, covered assets, penalties, and how it differs from the FBAR.
+- [Amending a U.S. Tax Return (Form 1040-X)](https://youtaxpro.com/en/amended-return/): Correct a filed U.S. return with Form 1040-X. The three-year refund deadline and what to watch when foreign income was left out.
+- [IRS Notices and Examinations](https://youtaxpro.com/en/irs-notice/): What IRS notices such as the CP2000 mean, response deadlines, types of examination and penalty relief, with representation by a California CPA.
+- [Nonresident Alien Tax Returns (Form 1040-NR)](https://youtaxpro.com/en/nonresident/): Form 1040-NR for Korea residents with U.S.-source income such as U.S. rental property or a sale, including FIRPTA refunds and ITINs.
+
+## Tax guides (English)
+
+- [U.S. Tax Guides for Americans in Korea](https://youtaxpro.com/en/guides/): Plain-language guides to FEIE, the exit tax, PFIC, ITIN, FBAR/FATCA, and the Streamlined procedures for U.S. citizens and green card holders living in Korea.
+- [ITIN Application Guide (Form W-7)](https://youtaxpro.com/en/itin/): The U.S. taxpayer ID for people not eligible for an SSN. Spouse and dependent ITINs, Form W-7 routes (mail / CAA), passport certification, and ITIN expiration and renewal.
+- [Foreign Earned Income Exclusion (FEIE) Guide](https://youtaxpro.com/en/feie/): FEIE requirements (tax home, residence/presence tests), the annual cap by year, how to claim it on Form 2555, and the FEIE-vs-Foreign Tax Credit choice for Korea-based U.S. taxpayers.
+- [U.S. Exit Tax (Expatriation Tax) Guide](https://youtaxpro.com/en/exit-tax/): Covered-expatriate tests, mark-to-market taxation of worldwide assets, Form 8854, and how Korean assets and pensions are valued when you give up U.S. citizenship or a long-term green card.
+- [PFIC (Foreign Fund Taxation) Guide](https://youtaxpro.com/en/pfic/): Most Korean funds, ETFs and REITs are PFICs. Form 8621 filing, the §1291 excess-distribution regime, QEF and mark-to-market elections, and how listed Korean ETFs and pension-account funds are treated.
+- [2027 U.S. Tax Calendar & Key Amounts for Americans in Korea](https://youtaxpro.com/en/tax-calendar/): Deadlines for returns filed in 2027 (April 15, June 15 abroad, October 15) and the 2026–2027 standard deduction, FEIE, exit tax and gift exclusion amounts.
+- [Gifts & Inheritances from Korea: Form 3520 Guide](https://youtaxpro.com/en/gift-inheritance/): Gifts and inheritances from Korean family over USD 100,000 must be reported on Form 3520. Penalties, basis rules, and 2026–2027 gift tax exclusions.
+- [Selling Korean Real Estate: U.S. Tax Guide](https://youtaxpro.com/en/korea-real-estate/): A Korean home sale is reportable in the U.S. even if Korea exempts it. Section 121 exclusion, currency translation, Foreign Tax Credit and depreciation recapture.
+- [FBAR & FATCA Guide for Americans in Korea](https://youtaxpro.com/en/fbar/): FBAR (FinCEN Form 114) is required if your foreign accounts exceed USD 10,000 at any point in the year. Which Korean accounts count, maximum value and exchange rate, deadlines, penalties, and how Form 8938 differs.
+- [Streamlined Filing Compliance Procedures Guide](https://youtaxpro.com/en/streamlined/): The official IRS route for non-willful non-filers. Taxpayers abroad (SFOP) catch up with 3 years of returns and 6 years of FBARs and no penalty. Eligibility, Form 14653, and the 5% penalty for U.S. residents.
+- [Child Tax Credit for Americans in Korea](https://youtaxpro.com/en/child-tax-credit/): Americans in Korea can claim up to $2,200 per child, with up to $1,700 refundable. Requirements, SSN rules, and why the FEIE blocks the refund.
+- [Filing with a Nonresident Alien Spouse](https://youtaxpro.com/en/nonresident-spouse/): Married to a nonresident alien? Compare married filing separately, head of household and the election to file jointly, with the trade-offs.
+- [Owning a Korean Company: Form 5471 Guide](https://youtaxpro.com/en/korean-corporation/): U.S. owners of 10% or more of a Korean company must file Form 5471. CFC rules, GILTI, penalties and how to fix missed years.
+- [U.S. Tax Extensions for Americans Abroad](https://youtaxpro.com/en/tax-extension/): Americans abroad get an automatic extension to June 15 and can extend to October 15 with Form 4868. Interest, penalties and the December option.
+
+## About and contact (English)
+
+- [Ahreum Im, CPA (California)](https://youtaxpro.com/en/about/): Ahreum Im, California CPA. UC Berkeley graduate, ten years at H&R Block, more than 5,000 individual U.S. returns prepared.
+- [U.S. Tax FAQ for Americans in Korea](https://youtaxpro.com/en/faq/): Over 60 answers on U.S. tax for Americans in Korea and U.S. residents with Korean assets: filing rules, FBAR/FATCA/PFIC, double taxation, late filing, Korean property and gifts, and renunciation.
+- [Contact & Location](https://youtaxpro.com/en/contactus/): Office location in Samseong-ro, Gangnam, Seoul, with phone, email and business hours. Book a U.S. tax consultation in Korea.
+
+## Optional
+
+- [Tistory Blog](https://berkeleytax.tistory.com/): In-depth Korean-language columns on U.S. tax: real estate, pensions, entities, IRS notices.
+- [Naver Blog](https://blog.naver.com/berkeleytax): Filing-season notices, practical cases and common questions (Korean).
+- [Instagram](https://www.instagram.com/berkyustax/): Quick card-style summaries and deadline reminders.
