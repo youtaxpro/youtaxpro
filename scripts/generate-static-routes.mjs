@@ -22,6 +22,7 @@ import { landingDoc, landingPages, guidesList } from '../src/data/landing/index.
 import { CONTACT, SOCIAL } from '../src/data/site.js';
 import { serviceGroups, serviceSteps, servicesCopy } from '../src/data/services.js';
 import { about } from '../src/data/about.js';
+import { faqCategories, faqItems } from '../src/data/faq.js';
 
 const SITE = 'https://youtaxpro.com';
 let blogPosts = [];
@@ -33,19 +34,19 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = join(root, 'dist');
 const template = readFileSync(join(distDir, 'index.html'), 'utf8');
 
-// FAQ 페이지에 FAQPage 구조화 데이터를 주입한다. 내용은 i18n faq.items 를 그대로 사용.
+// FAQ 페이지에 FAQPage 구조화 데이터를 주입한다. 내용은 src/data/faq.js 를 그대로 사용.
 function faqPageJsonLd(locale) {
-  const items = i18n.global.getLocaleMessage(locale).faq.items || [];
+  const items = faqItems(locale);
   const data = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: locale,
     mainEntity: items.map((it) => ({
       '@type': 'Question',
-      name: it.question,
+      name: it.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: String(it.answer).replace(/\s*[•‧·]\s*/g, ' ').replace(/\s+/g, ' ').trim(),
+        text: String(it.a).replace(/\s*[•‧·]\s*/g, ' ').replace(/\s+/g, ' ').trim(),
       },
     })),
   };
@@ -259,7 +260,10 @@ function bodyHtml(route, locale) {
     );
   } else if (route.path === '/faq') {
     parts.push(`<h1>${esc(msg.faq.title)}</h1>`);
-    for (const it of msg.faq.items) parts.push(`<h2>${esc(it.question)}</h2>`, `<p>${esc(String(it.answer).trim())}</p>`);
+    for (const cat of faqCategories(locale)) {
+      parts.push(`<h2>${esc(cat.title)}</h2>`);
+      for (const it of cat.items) parts.push(`<h3>${esc(it.q)}</h3>`, `<p>${esc(it.a)}</p>`);
+    }
   } else {
     parts.push(`<h1>${esc((route.title[locale] || route.title.ko).split(' | ')[0])}</h1>`, `<p>${esc(route.description[locale])}</p>`);
     if (route.path === '/guides') parts.push(guideLinksHtml(locale));

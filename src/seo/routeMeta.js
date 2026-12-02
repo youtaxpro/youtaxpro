@@ -29,8 +29,8 @@ export const routeSeo = [
       en: 'U.S. Tax FAQ for Americans in Korea | Berkeley U.S. Tax Advisors',
     },
     description: {
-      ko: '미국 납세자 정의, 필요 서류, FBAR·FATCA, 이중과세 방지 등 한국 거주 미국인이 많이 묻는 미국세금 질문과 답변.',
-      en: 'Answers to the most common U.S. tax questions for Americans in Korea: who must file, required documents, FBAR/FATCA, double taxation and IRS processing.',
+      ko: '신고 의무·마감일, FBAR·FATCA·PFIC, 이중과세·자녀세액공제, 미신고·벌금, 한국 부동산·증여, 시민권 포기까지 한국·미국 거주자가 많이 묻는 미국세금 질문 60여 개.',
+      en: 'Over 60 answers on U.S. tax for Americans in Korea and U.S. residents with Korean assets: filing rules, FBAR/FATCA/PFIC, double taxation, late filing, Korean property and gifts, and renunciation.',
     },
   },
   {
