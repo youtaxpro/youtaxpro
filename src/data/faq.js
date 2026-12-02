@@ -289,7 +289,7 @@ FBAR(USD 10,000 기준)는 거주지와 관계없이 기준이 같습니다.`,
       },
       {
         q: '한국에 법인을 운영하거나 지분을 갖고 있습니다.',
-        a: '미국인이 한국 법인 지분을 10% 이상 보유하거나 임원인 경우 Form 5471 제출 의무가 생길 수 있고, 미제출 시 연 USD 10,000부터 시작하는 벌금이 있습니다. 법인 이익이 배당하지 않아도 GILTI·Subpart F 규정으로 미국에서 과세될 수 있어, 급여·배당 구조와 함께 설계하는 것이 중요합니다.',
+        a: '미국인이 한국 법인 지분을 10% 이상 보유하거나 임원인 경우 Form 5471 제출 의무가 생길 수 있고, 미제출 시 연 USD 10,000부터 시작하는 벌금이 있습니다. 법인이 CFC(미국 주주가 지배하는 외국법인)에 해당하면 이익을 배당하지 않아도 NCTI(Net CFC Tested Income, 옛 GILTI)·Subpart F 규정으로 미국에서 과세될 수 있습니다. GILTI는 2026년에 시작하는 과세연도부터 NCTI로 이름과 계산 방식이 바뀌었고, 그 전 연도에는 기존 GILTI 규정이 적용됩니다. 급여·배당 구조와 함께 설계하는 것이 중요합니다.',
         link: '/korean-corporation',
       },
       {
@@ -334,8 +334,9 @@ IRS가 먼저 조사를 시작하면 이 절차를 쓸 수 없으므로 빨리 �
       },
       {
         q: 'FBAR를 신고하지 않으면 벌금이 얼마인가요?',
-        a: `•	비고의적 위반: 위반 1건(연도별 보고서)당 최대 USD 10,000 (매년 물가연동 조정)
-•	고의적 위반: USD 100,000(매년 물가연동 조정) 또는 위반 당시 계좌 잔액의 50% 중 큰 금액, 계좌별로 부과
+        a: `•	비고의적 위반: 위반 1건(연도별 보고서)당 최대 USD 16,536
+•	고의적 위반: 최대 USD 165,353 또는 위반 당시 계좌 잔액의 50% 중 큰 금액, 계좌별로 부과
+위 금액은 2025년 1월 17일 이후 부과되는 벌금 기준이며(31 CFR 1010.821), 물가에 따라 조정됩니다.
 2023년 미국 대법원(Bittner 판결) 이후 IRS는 비고의적 위반 벌금을 계좌 수가 아닌 보고서 단위로 부과합니다. 몰라서 신고하지 않은 경우라면 간소화 절차나 지연 FBAR 제출 절차로 벌금 없이 정리할 수 있는 경우가 많습니다.`,
         link: '/fbar',
       },
@@ -367,7 +368,7 @@ IRS가 먼저 조사를 시작하면 이 절차를 쓸 수 없으므로 빨리 �
       },
       {
         q: '한국에서 IRS에 세금을 어떻게 납부하나요?',
-        a: `•	IRS Direct Pay 또는 EFTPS: 미국 은행 계좌(Routing number·Account number)가 있는 경우
+        a: `•	IRS Direct Pay 또는 IRS 온라인 계정: 미국 은행 계좌(Routing number·Account number)가 있는 경우 (개인의 EFTPS 신규 가입은 2025년 10월 17일 종료)
 •	신용카드·직불카드: IRS 지정 결제대행사를 통해 납부 (수수료 있음)
 •	해외 송금: 한국 은행에서 미국 재무부 계좌로 국제 송금
 •	분할 납부: 한 번에 내기 어려우면 Installment Agreement 신청
@@ -375,7 +376,7 @@ IRS가 먼저 조사를 시작하면 이 절차를 쓸 수 없으므로 빨리 �
       },
       {
         q: '환급금은 한국 계좌로 받을 수 있나요?',
-        a: 'IRS 직접 입금(Direct Deposit)은 미국 은행 계좌로만 가능합니다. 미국 계좌가 없다면 종이 수표가 한국 주소로 우편 발송되는데, 도착까지 시간이 오래 걸리고 한국 은행에서 추심 수수료가 발생할 수 있습니다. 미국 계좌나 미국 송금 서비스 계좌를 준비해 두시면 편리합니다.',
+        a: 'IRS 직접 입금(Direct Deposit)은 본인 또는 배우자 명의의 미국 은행 계좌로만 가능합니다. IRS는 2025년 9월 30일 이후 개인 환급용 종이 수표 발행을 원칙적으로 중단했습니다. 계좌 정보 없이 신고하면 신고서는 처리되지만, IRS가 계좌 정보를 요청하는 통지서(CP53E)를 보내고, 답변이 없으면 약 6주 뒤 종이 수표로 지급될 수 있어 환급이 늦어집니다. IRS는 해외 거주 납세자에게 당분간 기존 방식을 이용하도록 안내하고 있습니다. 미국 계좌가 없다면 신고 전에 상담해 주세요.',
       },
       {
         q: 'IRS에서 편지(Notice)를 받았습니다. 어떻게 해야 하나요?',
@@ -748,7 +749,7 @@ Even if the sale was tax-free in Korea as a one-home household, it may be taxabl
       },
       {
         q: 'I run or own shares in a Korean company.',
-        a: 'A U.S. person owning 10% or more of a Korean company, or serving as an officer, may need to file Form 5471, with penalties starting at USD 10,000 per year if missed. Company profits can be taxed in the U.S. under GILTI or Subpart F even without a dividend, so salary and dividend structure should be planned together.',
+        a: 'A U.S. person owning 10% or more of a Korean company, or serving as an officer, may need to file Form 5471, with penalties starting at USD 10,000 per year if missed. If the company is a controlled foreign corporation (CFC), its profits can be taxed in the U.S. under NCTI (net CFC tested income, formerly GILTI) or Subpart F even without a dividend. GILTI was renamed NCTI, with changes to how it is calculated, for tax years beginning after December 31, 2025; earlier years still follow the GILTI rules. Salary and dividend structure should be planned together.',
         link: '/korean-corporation',
       },
       {
@@ -793,8 +794,9 @@ Reasonable cause or First-Time Abatement can remove penalties.`,
       },
       {
         q: 'What is the penalty for not filing an FBAR?',
-        a: `•	Non-willful: up to USD 10,000 per violation (annual report), adjusted each year for inflation
-•	Willful: the greater of USD 100,000 (inflation-adjusted) or 50% of the account balance, applied per account
+        a: `•	Non-willful: up to USD 16,536 per violation (annual report)
+•	Willful: up to the greater of USD 165,353 or 50% of the account balance, applied per account
+These amounts apply to penalties assessed on or after January 17, 2025 (31 CFR 1010.821) and are adjusted for inflation.
 Since the 2023 Supreme Court decision in Bittner, the IRS applies non-willful penalties per report, not per account. If you did not know, the Streamlined or Delinquent FBAR procedures often resolve it without penalties.`,
         link: '/fbar',
       },
@@ -826,7 +828,7 @@ If we filed for you, we confirm e-file acceptance and follow processing with you
       },
       {
         q: 'How do I pay the IRS from Korea?',
-        a: `•	IRS Direct Pay or EFTPS, if you have a U.S. bank account
+        a: `•	IRS Direct Pay or your IRS Online Account, if you have a U.S. bank account (new individual EFTPS enrollment closed October 17, 2025)
 •	Credit or debit card through an IRS-approved processor (fees apply)
 •	International wire from a Korean bank to the U.S. Treasury
 •	An installment agreement if you cannot pay in full
@@ -834,7 +836,7 @@ Make sure your SSN, tax year and form number are correct on every payment.`,
       },
       {
         q: 'Can my refund go to a Korean bank account?',
-        a: 'IRS direct deposit only goes to U.S. bank accounts. Without one, a paper check is mailed to your Korean address, which can take a long time and incur collection fees at a Korean bank. A U.S. account or a U.S. transfer-service account makes this easier.',
+        a: 'IRS direct deposit only goes to a U.S. bank account held by you or your spouse. The IRS generally stopped issuing paper refund checks to individuals after September 30, 2025. A return without bank details is still processed, but the IRS sends a notice (CP53E) asking for them, and if you do not respond the refund may be released as a paper check after about six weeks, so it takes longer. The IRS says international taxpayers should keep using existing options for now. If you have no U.S. account, please ask us before filing.',
       },
       {
         q: 'I received a letter (notice) from the IRS. What should I do?',

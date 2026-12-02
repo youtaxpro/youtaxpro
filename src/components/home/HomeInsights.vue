@@ -1,11 +1,11 @@
 <template>
   <section id="insights" class="section insights">
-    <!-- 서울 야경 배경: 섹션 전체 -->
+    <!-- 샌프란시스코 마을 배경: 섹션 전체 -->
     <div class="insights-bg" aria-hidden="true">
       <picture>
-        <source :srcset="seoulAvif" type="image/avif" />
-        <source :srcset="seoulWebp" type="image/webp" />
-        <img :src="seoulJpg" alt="" loading="lazy" decoding="async" />
+        <source :srcset="villaAvif" type="image/avif" />
+        <source :srcset="villaWebp" type="image/webp" />
+        <img :src="villaJpg" alt="" loading="lazy" decoding="async" />
       </picture>
     </div>
     <div class="container">
@@ -58,9 +58,9 @@ import { useI18n } from 'vue-i18n';
 import { Instagram, ArrowUpRight } from 'lucide-vue-next';
 import { SOCIAL } from '../../data/site';
 import blog from '../../data/blogPosts.json';
-import seoulJpg from '../../assets/seoul_night.jpg';
-import seoulWebp from '../../assets/optimized/seoul_night.webp';
-import seoulAvif from '../../assets/optimized/seoul_night.avif';
+import villaJpg from '../../assets/sanfranvilla.jpg';
+import villaWebp from '../../assets/optimized/sanfranvilla.webp';
+import villaAvif from '../../assets/optimized/sanfranvilla.avif';
 import { gaEvent } from '../../seo/analytics';
 
 export default {
@@ -74,22 +74,22 @@ export default {
       ? new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.')
       : '');
     const track = (target) => gaEvent('blog_click', { target });
-    return { locale, posts, SOCIAL, formatDate, track, seoulJpg, seoulWebp, seoulAvif };
+    return { locale, posts, SOCIAL, formatDate, track, villaJpg, villaWebp, villaAvif };
   },
 };
 </script>
 
 <style scoped>
-/* 서울 야경 배경 + 남색 오버레이. 어두운 사진이라 제목은 흰색, 카드는 흰 배경을 유지한다. */
+/* 샌프란시스코 마을 배경 + 남색 오버레이. 제목은 흰색, 카드는 흰 배경을 유지한다. */
 .insights { position: relative; isolation: isolate; background: var(--navy-900); overflow: hidden; }
 .insights-bg { position: absolute; inset: 0; z-index: -2; }
-.insights-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% center; } /* 롯데월드타워 기준 */
+.insights-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
 .insights::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 24, 56, 0.5) 0%, rgba(8, 24, 56, 0.35) 100%);
+  background: linear-gradient(180deg, rgba(8, 24, 56, 0.72) 0%, rgba(8, 24, 56, 0.6) 35%, rgba(8, 24, 56, 0.35) 100%);
 }
 .insights .section-head h2 { color: #fff; }
 .insights .section-head p { color: rgba(255, 255, 255, 0.88); }
@@ -157,6 +157,6 @@ export default {
 @media (max-width: 860px) {
   .insights-grid { grid-template-columns: 1fr; }
   .channels { grid-auto-rows: auto; }
-  .insights-bg img { object-position: 50% center; } /* 타워가 제목 뒤로 겹치지 않게 오른쪽으로 */
+  .insights-bg img { object-position: 68% center; }
 }
 </style>
