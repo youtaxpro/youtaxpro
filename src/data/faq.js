@@ -337,7 +337,7 @@ IRS가 먼저 조사를 시작하면 이 절차를 쓸 수 없으므로 빨리 �
         a: `•	비고의적 위반: 위반 1건(연도별 보고서)당 최대 USD 16,536
 •	고의적 위반: 최대 USD 165,353 또는 위반 당시 계좌 잔액의 50% 중 큰 금액, 계좌별로 부과
 위 금액은 2025년 1월 17일 이후 부과되는 벌금 기준이며(31 CFR 1010.821), 물가에 따라 조정됩니다.
-2023년 미국 대법원(Bittner 판결) 이후 IRS는 비고의적 위반 벌금을 계좌 수가 아닌 보고서 단위로 부과합니다. 몰라서 신고하지 않은 경우라면 간소화 절차나 지연 FBAR 제출 절차로 벌금 없이 정리할 수 있는 경우가 많습니다.`,
+2023년 미국 대법원(Bittner 판결) 이후 IRS는 비고의적 위반 벌금을 계좌 수가 아닌 보고서 단위로 부과합니다. 몰라서 신고하지 않은 경우라면 상황에 따라 간소화 절차나 지연 사유를 적은 FBAR 제출을 검토합니다. 벌금 면제가 자동으로 보장되는 것은 아닙니다.`,
         link: '/fbar',
       },
       {
@@ -797,7 +797,7 @@ Reasonable cause or First-Time Abatement can remove penalties.`,
         a: `•	Non-willful: up to USD 16,536 per violation (annual report)
 •	Willful: up to the greater of USD 165,353 or 50% of the account balance, applied per account
 These amounts apply to penalties assessed on or after January 17, 2025 (31 CFR 1010.821) and are adjusted for inflation.
-Since the 2023 Supreme Court decision in Bittner, the IRS applies non-willful penalties per report, not per account. If you did not know, the Streamlined or Delinquent FBAR procedures often resolve it without penalties.`,
+Since the 2023 Supreme Court decision in Bittner, the IRS applies non-willful penalties per report, not per account. If you did not know, consider the Streamlined procedures or late FBARs filed with an explanation, depending on your facts. Penalty relief is not automatic.`,
         link: '/fbar',
       },
       {
