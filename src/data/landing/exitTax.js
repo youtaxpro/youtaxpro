@@ -124,7 +124,7 @@ export default {
       { label: 'IRS — Expatriation Tax', url: 'https://www.irs.gov/individuals/international-taxpayers/expatriation-tax' },
       { label: 'IRS — About Form 8854', url: 'https://www.irs.gov/forms-pubs/about-form-8854' },
       { label: 'IRS — Instructions for Form 8854', url: 'https://www.irs.gov/instructions/i8854' },
-      { label: 'IRS — Expatriation After June 16, 2008 (IRC 877A)', url: 'https://www.irs.gov/individuals/international-taxpayers/expatriation-on-or-after-june-17-2008' },
+      { label: '26 U.S.C. § 877A', url: 'https://www.law.cornell.edu/uscode/text/26/877A' },
     ],
 
     related: [
@@ -248,7 +248,7 @@ export default {
       { label: 'IRS — Expatriation Tax', url: 'https://www.irs.gov/individuals/international-taxpayers/expatriation-tax' },
       { label: 'IRS — About Form 8854', url: 'https://www.irs.gov/forms-pubs/about-form-8854' },
       { label: 'IRS — Instructions for Form 8854', url: 'https://www.irs.gov/instructions/i8854' },
-      { label: 'IRS — Expatriation On or After June 17, 2008 (IRC 877A)', url: 'https://www.irs.gov/individuals/international-taxpayers/expatriation-on-or-after-june-17-2008' },
+      { label: '26 U.S.C. § 877A', url: 'https://www.law.cornell.edu/uscode/text/26/877A' },
     ],
 
     related: [

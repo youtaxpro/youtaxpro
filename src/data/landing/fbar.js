@@ -133,7 +133,7 @@ export default {
         h: '과거에 신고하지 못했다면',
         body: [
           { list: [
-            '해외 계좌의 소득을 소득세 신고서에 모두 반영했고 FBAR만 빠뜨렸다면, 지연 사유를 적어 FBAR를 늦게라도 전자 제출하는 방법(Delinquent FBAR Submission Procedures)이 있습니다.',
+            '해외 계좌의 소득을 소득세 신고서에 모두 반영했고 FBAR만 빠뜨렸다면, 지연 사유를 적어 FBAR를 늦게라도 전자 제출하는 방법을 검토합니다. 벌금이 자동으로 면제되는 것은 아니며, 고의가 아니고 합리적 사유가 있는지가 중요합니다.',
             '해외 계좌의 이자·배당 등 소득 신고도 빠져 있었다면 Streamlined 간소화 절차를 검토합니다. 한국 거주자는 요건을 충족하면 벌금 없이 정리할 수 있습니다.',
             'IRS의 연락이나 조사가 시작되기 전에 먼저 정리하는 것이 중요합니다.',
           ] },
@@ -181,7 +181,7 @@ export default {
       { label: 'IRS — Report of Foreign Bank and Financial Accounts (FBAR)', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar' },
       { label: 'IRS — Comparison of Form 8938 and FBAR Requirements', url: 'https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements' },
       { label: 'FinCEN — BSA E-Filing System (FBAR)', url: 'https://bsaefiling.fincen.treas.gov/NoRegFBARFiler.html' },
-      { label: 'IRS — Delinquent FBAR Submission Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/delinquent-fbar-submission-procedures' },
+      { label: 'IRS — IRM 4.26.16, Delinquent FBAR Filing', url: 'https://www.irs.gov/irm/part4/irm_04-026-016' },
       { label: 'U.S. Treasury — Treasury Reporting Rates of Exchange', url: 'https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange' },
     ],
 
@@ -314,7 +314,7 @@ export default {
         h: 'If you missed past years',
         body: [
           { list: [
-            'If all income from the accounts was reported on your tax returns and only the FBAR was missed, you can file it late electronically with an explanation (the Delinquent FBAR Submission Procedures).',
+            'If all income from the accounts was reported on your tax returns and only the FBAR was missed, you can file it late electronically with an explanation. Penalty relief is not automatic; it depends on non-willful conduct and reasonable cause.',
             'If interest, dividends or other income from the accounts was also left off your returns, consider the Streamlined procedures. Taxpayers living in Korea who qualify can catch up with no penalty.',
             'It matters to act before the IRS contacts you or opens an examination.',
           ] },
@@ -345,7 +345,7 @@ export default {
       },
       {
         q: 'I have not filed FBARs for several years. What should I do?',
-        a: 'If your income reporting was correct and only FBARs were missed, consider the delinquent FBAR submission route. If income was also unreported, consider the Streamlined procedures. The right route depends on your facts, so confirm with a professional before submitting.',
+        a: 'If your income reporting was correct and only FBARs were missed, consider filing the late FBARs with an explanation. If income was also unreported, consider the Streamlined procedures. The right route depends on your facts, so confirm with a professional before submitting.',
       },
     ],
 
@@ -362,7 +362,7 @@ export default {
       { label: 'IRS — Report of Foreign Bank and Financial Accounts (FBAR)', url: 'https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar' },
       { label: 'IRS — Comparison of Form 8938 and FBAR Requirements', url: 'https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements' },
       { label: 'FinCEN — BSA E-Filing System (FBAR)', url: 'https://bsaefiling.fincen.treas.gov/NoRegFBARFiler.html' },
-      { label: 'IRS — Delinquent FBAR Submission Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/delinquent-fbar-submission-procedures' },
+      { label: 'IRS — IRM 4.26.16, Delinquent FBAR Filing', url: 'https://www.irs.gov/irm/part4/irm_04-026-016' },
       { label: 'U.S. Treasury — Treasury Reporting Rates of Exchange', url: 'https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange' },
     ],
 

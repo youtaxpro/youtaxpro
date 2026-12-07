@@ -119,7 +119,7 @@ export default {
           { table: {
             headers: ['상황', '검토할 방법'],
             rows: [
-              ['소득은 모두 신고했고 FBAR만 누락', '지연 FBAR 제출 절차 (Delinquent FBAR Submission Procedures)'],
+              ['소득은 모두 신고했고 FBAR만 누락', '지연 사유를 적어 FBAR 전자 제출'],
               ['소득은 모두 신고했고 Form 3520·5471 등 정보 보고서만 누락', '지연 국제 정보 보고서 제출 절차 (합리적 사유서 첨부)'],
               ['해외 소득 신고도 누락, 고의는 아님', 'Streamlined 간소화 절차'],
               ['고의적 누락', 'IRS 범죄수사국 자발적 공개 제도'],
@@ -169,7 +169,7 @@ export default {
       { label: 'IRS — Streamlined Filing Compliance Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/streamlined-filing-compliance-procedures' },
       { label: 'IRS — U.S. Taxpayers Residing Outside the United States (SFOP)', url: 'https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-outside-the-united-states' },
       { label: 'IRS — U.S. Taxpayers Residing in the United States (SDOP)', url: 'https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-in-the-united-states' },
-      { label: 'IRS — Delinquent FBAR Submission Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/delinquent-fbar-submission-procedures' },
+      { label: 'IRS — IRM 4.26.16, Delinquent FBAR Filing', url: 'https://www.irs.gov/irm/part4/irm_04-026-016' },
       { label: 'IRS — Delinquent International Information Return Submission Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/delinquent-international-information-return-submission-procedures' },
     ],
 
@@ -288,7 +288,7 @@ export default {
           { table: {
             headers: ['Situation', 'Route to consider'],
             rows: [
-              ['All income reported, only FBARs missed', 'Delinquent FBAR Submission Procedures'],
+              ['All income reported, only FBARs missed', 'File the late FBARs electronically with an explanation'],
               ['All income reported, only information returns such as Form 3520 or 5471 missed', 'Delinquent International Information Return Submission Procedures, with a reasonable cause statement'],
               ['Foreign income also unreported, not willful', 'Streamlined Filing Compliance Procedures'],
               ['Willful non-compliance', 'IRS Criminal Investigation Voluntary Disclosure Practice'],
@@ -338,7 +338,7 @@ export default {
       { label: 'IRS — Streamlined Filing Compliance Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/streamlined-filing-compliance-procedures' },
       { label: 'IRS — U.S. Taxpayers Residing Outside the United States (SFOP)', url: 'https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-outside-the-united-states' },
       { label: 'IRS — U.S. Taxpayers Residing in the United States (SDOP)', url: 'https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-in-the-united-states' },
-      { label: 'IRS — Delinquent FBAR Submission Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/delinquent-fbar-submission-procedures' },
+      { label: 'IRS — IRM 4.26.16, Delinquent FBAR Filing', url: 'https://www.irs.gov/irm/part4/irm_04-026-016' },
       { label: 'IRS — Delinquent International Information Return Submission Procedures', url: 'https://www.irs.gov/individuals/international-taxpayers/delinquent-international-information-return-submission-procedures' },
     ],
 
