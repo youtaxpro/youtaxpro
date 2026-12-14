@@ -24,6 +24,7 @@ export const routeSeo = [
   {
     path: '/faq',
     name: 'FAQ',
+    updated: '2026-12-07', // 내용을 고칠 때마다 갱신 (sitemap lastmod)
     title: {
       ko: '미국세금 자주 묻는 질문(FAQ) | 버클리유에스택스',
       en: 'U.S. Tax FAQ for Americans in Korea | Berkeley U.S. Tax Advisors',
@@ -36,6 +37,7 @@ export const routeSeo = [
   {
     path: '/contactus',
     name: 'ContactUs',
+    updated: '2026-11-12', // 내용을 고칠 때마다 갱신 (sitemap lastmod)
     title: {
       ko: '상담 문의·오시는 길 | 강남 미국세금 | 버클리유에스택스',
       en: 'Contact & Location | U.S. Tax Advisors in Gangnam, Seoul',
@@ -164,6 +166,7 @@ export const routeSeo = [
   {
     path: '/services',
     name: 'Services',
+    updated: '2026-11-30', // 내용을 고칠 때마다 갱신 (sitemap lastmod)
     title: {
       ko: '미국세무·미국세금 서비스 안내 | 버클리유에스택스',
       en: 'U.S. Tax Services for Americans in Korea | Berkeley U.S. Tax Advisors',
@@ -176,6 +179,7 @@ export const routeSeo = [
   {
     path: '/about',
     name: 'About',
+    updated: '2026-11-12', // 내용을 고칠 때마다 갱신 (sitemap lastmod)
     title: {
       ko: '임아름 CPA 프로필 | 버클리유에스택스',
       en: 'Ahreum Im, CPA (California) | Berkeley U.S. Tax Advisors',
@@ -253,6 +257,7 @@ export const routeSeo = [
   {
     path: '/privacy',
     name: 'PrivacyPolicy',
+    updated: '2026-09-02', // 내용을 고칠 때마다 갱신 (sitemap lastmod)
     title: {
       ko: '개인정보처리방침 | 버클리유에스택스',
       en: 'Privacy Policy | Berkeley U.S. Tax Advisors',
