@@ -64,11 +64,11 @@ export const routeSeo = [
     name: 'ItinLanding',
     landingKey: 'itin',
     title: {
-      ko: 'ITIN 신청 가이드 (Form W-7) | 버클리유에스택스',
+      ko: 'ITIN 발급 신청 방법 (Form W-7) | 버클리유에스택스',
       en: 'ITIN Application Guide (Form W-7) | Berkeley U.S. Tax Advisors',
     },
     description: {
-      ko: 'SSN이 없는 배우자·부양가족의 ITIN 신청. Form W-7 제출 경로, 여권 인증, 만료·갱신까지 캘리포니아 CPA가 정리.',
+      ko: '미국 납세자번호 ITIN 발급 방법. SSN이 없는 배우자·부양가족의 Form W-7 신청 경로, 여권 인증, 만료·갱신 정리.',
       en: 'The U.S. taxpayer ID for people not eligible for an SSN. Spouse and dependent ITINs, Form W-7 routes (mail / CAA), passport certification, and ITIN expiration and renewal.',
     },
   },
@@ -90,11 +90,11 @@ export const routeSeo = [
     name: 'ExitTaxLanding',
     landingKey: 'exit-tax',
     title: {
-      ko: '국적포기세(Exit Tax) 가이드 | 버클리유에스택스',
+      ko: 'Exit Tax 국적포기세 대상·계산·Form 8854 | 버클리유에스택스',
       en: 'U.S. Exit Tax (Expatriation Tax) Guide | Berkeley U.S. Tax Advisors',
     },
     description: {
-      ko: '미국 시민권 포기·영주권 반납 시 covered expatriate 판정, 간주매각 과세, Form 8854, 한국 자산 평가 정리.',
+      ko: '미국 시민권 포기·영주권 반납 시 Exit Tax 대상 판정(순자산 200만 달러 등), 간주매각 과세, Form 8854 정리.',
       en: 'Covered-expatriate tests, mark-to-market taxation of worldwide assets, Form 8854, and how Korean assets and pensions are valued when you give up U.S. citizenship or a long-term green card.',
     },
   },
@@ -116,11 +116,11 @@ export const routeSeo = [
     name: 'TaxCalendarLanding',
     landingKey: 'tax-calendar',
     title: {
-      ko: '2027년 미국 세금신고 일정·기준 금액 | 버클리유에스택스',
+      ko: '2027 미국 세금 신고 기간·마감일 총정리 | 버클리유에스택스',
       en: '2027 U.S. Tax Calendar & Key Amounts for Americans in Korea | Berkeley U.S. Tax Advisors',
     },
     description: {
-      ko: '2027년 미국 세금신고 마감일(4월 15일, 해외 거주자 6월 15일, 10월 15일)과 표준공제·FEIE·증여 면제액 정리.',
+      ko: '2027년 미국 세금 신고 기간: 4월 15일 마감, 해외 거주자 6월 15일, 연장 시 10월 15일. 표준공제·FEIE·증여 면제액도 정리.',
       en: 'Deadlines for returns filed in 2027 (April 15, June 15 abroad, October 15) and the 2026–2027 standard deduction, FEIE, exit tax and gift exclusion amounts.',
     },
   },
@@ -155,11 +155,11 @@ export const routeSeo = [
     name: 'Fbar',
     landingKey: 'fbar',
     title: {
-      ko: 'FBAR·FATCA 신고 가이드 | 버클리유에스택스',
+      ko: 'FBAR 신고 방법·대상·기한 (FATCA 포함) | 버클리유에스택스',
       en: 'FBAR & FATCA Guide for Americans in Korea | Berkeley U.S. Tax Advisors',
     },
     description: {
-      ko: '해외 계좌 합계가 연중 1만 달러를 넘으면 FBAR 신고 의무. 대상 한국 계좌, 환율 계산, 기한, 벌금, Form 8938 차이.',
+      ko: '한국 계좌 합계가 연중 1만 달러를 넘으면 FBAR 신고. 대상 계좌, 최고 잔액·환율 계산, 기한, 벌금, Form 8938 차이.',
       en: 'FBAR (FinCEN Form 114) is required if your foreign accounts exceed USD 10,000 at any point in the year. Which Korean accounts count, maximum value and exchange rate, deadlines, penalties, and how Form 8938 differs.',
     },
   },
@@ -272,11 +272,11 @@ export const routeSeo = [
     name: 'Streamlined',
     landingKey: 'streamlined',
     title: {
-      ko: 'Streamlined 간소화 절차 가이드 | 버클리유에스택스',
+      ko: 'Streamlined 뜻과 신청 요건 (미신고 구제) | 버클리유에스택스',
       en: 'Streamlined Filing Compliance Procedures Guide | Berkeley U.S. Tax Advisors',
     },
     description: {
-      ko: '해외 계좌·소득 미신고자를 위한 IRS 공식 절차. 해외 거주자는 벌금 없이 3년치 신고서와 6년치 FBAR로 정리할 수 있습니다.',
+      ko: 'Streamlined는 해외 계좌·소득 미신고를 정리하는 IRS 공식 절차. 해외 거주자는 벌금 없이 3년치 신고서와 6년치 FBAR로 정리.',
       en: 'The official IRS route for non-willful non-filers. Taxpayers abroad (SFOP) catch up with 3 years of returns and 6 years of FBARs and no penalty. Eligibility, Form 14653, and the 5% penalty for U.S. residents.',
     },
   },
