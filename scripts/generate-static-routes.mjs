@@ -158,6 +158,40 @@ function servicesJsonLd(locale) {
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 }
 
+// 가이드 목록 페이지: CollectionPage(가이드 ItemList) + BreadcrumbList 스키마
+function guidesJsonLd(route, locale) {
+  const en = locale === 'en';
+  const url = canonicalFor('/guides', locale);
+  const page = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: (route.title[locale] || route.title.ko).split(' | ')[0],
+    description: route.description[locale] || route.description.ko,
+    url,
+    inLanguage: locale,
+    isPartOf: { '@id': `${SITE}/#website` },
+    publisher: { '@id': `${SITE}/#business` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: guidesList(locale).map((g, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: g.title,
+        url: canonicalFor(g.path, locale),
+      })),
+    },
+  };
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: en ? 'Home' : '홈', item: canonicalFor('/', locale) },
+      { '@type': 'ListItem', position: 2, name: en ? 'Guides' : '가이드', item: url },
+    ],
+  };
+  return [page, crumbs].map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join('\n    ');
+}
+
 function webSiteJsonLd(locale) {
   const data = {
     '@context': 'https://schema.org',
@@ -320,6 +354,7 @@ function applyMeta(html, route, locale) {
   }
   if (route.path === '/about') head.push(aboutJsonLd(locale));
   if (route.path === '/services') head.push(servicesJsonLd(locale));
+  if (route.path === '/guides') head.push(guidesJsonLd(route, locale));
   if (route.path === '/') head.push(webSiteJsonLd(locale));
   out = out.replace('<div id="app"></div>', () => `<div id="app">${bodyHtml(route, locale)}</div>`);
   return out.replace('</head>', () => `  ${head.join('\n    ')}\n  </head>`);
@@ -343,6 +378,21 @@ for (const locale of LOCALES) {
 }
 
 // --- sitemap.xml (ko + en, hreflang 대체 링크 포함) ---
+// lastmod: 가이드는 landingPages[].updated, 가이드 목록은 그중 가장 최근,
+// 홈은 가이드·최신 칼럼(블로그 RSS) 중 가장 최근, 나머지는 routeSeo[].updated.
+const maxDate = (dates) => dates.filter(Boolean).sort().pop();
+const latestGuideUpdate = maxDate(Object.values(landingPages).map((p) => p.updated));
+const kstDate = (iso) => {
+  const t = Date.parse(iso);
+  return Number.isNaN(t) ? null : new Date(t + 9 * 3600 * 1000).toISOString().slice(0, 10);
+};
+const latestPostDate = maxDate(blogPosts.slice(0, 6).map((p) => kstDate(p.date)));
+function lastmodFor(route) {
+  if (route.landingKey) return landingPages[route.landingKey]?.updated;
+  if (route.path === '/guides') return latestGuideUpdate;
+  if (route.path === '/') return maxDate([latestGuideUpdate, latestPostDate]);
+  return route.updated;
+}
 const XHTML_NS = 'xmlns:xhtml="http://www.w3.org/1999/xhtml"';
 const urls = [];
 for (const route of routeSeo) {
@@ -351,7 +401,7 @@ for (const route of routeSeo) {
       .filter((a) => a.hreflang !== 'x-default')
       .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
       .join('\n');
-    const updated = route.landingKey && landingPages[route.landingKey]?.updated;
+    const updated = lastmodFor(route);
     urls.push(
       `  <url>\n    <loc>${canonicalFor(route.path, locale)}</loc>\n${alts}\n` +
         (updated ? `    <lastmod>${updated}</lastmod>\n` : '') +
