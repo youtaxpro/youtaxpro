@@ -5,7 +5,7 @@
       <picture>
         <source :srcset="skylineAvif" type="image/avif" />
         <source :srcset="skylineWebp" type="image/webp" />
-        <img :src="skylineJpg" alt="" loading="lazy" decoding="async" />
+        <img :src="skylineJpg" :alt="$t('imgAlt.libertyManhattan')" loading="lazy" decoding="async" />
       </picture>
     </div>
     <div class="container">

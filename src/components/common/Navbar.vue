@@ -2,7 +2,7 @@
   <nav class="nav" :class="{ 'nav--overlay': overlay && !isScrolled && !isMenuOpen }" aria-label="Primary">
     <div class="nav-inner">
       <router-link :to="lp('/')" class="brand" aria-label="Berkeley U.S. Tax Advisors">
-        <img src="/berk.png" alt="" width="44" height="44" />
+        <img src="/berk.png" :alt="$t('imgAlt.logo')" width="44" height="44" />
         <span class="brand-word">Berkeley U.S. Tax Advisors</span>
       </router-link>
 

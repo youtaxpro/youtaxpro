@@ -5,7 +5,7 @@
     <picture class="gx-bg" aria-hidden="true">
       <source :srcset="skylineAvif" type="image/avif" />
       <source :srcset="skylineWebp" type="image/webp" />
-      <img :src="skylineJpg" alt="" decoding="async" />
+      <img :src="skylineJpg" :alt="$t('imgAlt.nycSkyline')" decoding="async" />
     </picture>
     <div class="gx">
       <header class="gx-header">

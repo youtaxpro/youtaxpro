@@ -497,6 +497,26 @@ const messages = {
       }
 };
 
+// 배경·장식 사진의 대체텍스트 (네이버 서치어드바이저 "Alt 속성 누락" 대응)
+messages.ko.imgAlt = {
+  logo: '버클리유에스택스 로고',
+  goldenGate: '샌프란시스코 금문교',
+  sfSkyline: '해 질 녘 샌프란시스코 시내와 베이브리지',
+  libertyManhattan: '자유의 여신상과 뉴욕 맨해튼 스카이라인',
+  usFlag: '바람에 날리는 미국 국기',
+  nycSkyline: '뉴욕 로어 맨해튼 스카이라인',
+  grandCanyon: '미국 그랜드캐니언',
+};
+messages.en.imgAlt = {
+  logo: 'Berkeley U.S. Tax Advisors logo',
+  goldenGate: 'Golden Gate Bridge, San Francisco',
+  sfSkyline: 'San Francisco skyline and the Bay Bridge at sunset',
+  libertyManhattan: 'Statue of Liberty and the Manhattan skyline',
+  usFlag: 'American flag waving',
+  nycSkyline: 'Lower Manhattan skyline, New York',
+  grandCanyon: 'Grand Canyon',
+};
+
 export const i18n = createI18n({
   legacy: false,
   locale: 'ko',

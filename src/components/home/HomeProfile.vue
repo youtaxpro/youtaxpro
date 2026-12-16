@@ -3,7 +3,7 @@
     <picture class="profile-flag" aria-hidden="true">
       <source :srcset="flagAvif" type="image/avif" />
       <source :srcset="flagWebp" type="image/webp" />
-      <img :src="flagJpg" alt="" loading="lazy" decoding="async" />
+      <img :src="flagJpg" :alt="$t('imgAlt.usFlag')" loading="lazy" decoding="async" />
     </picture>
     <div class="container profile-grid">
       <figure class="profile-photo">
