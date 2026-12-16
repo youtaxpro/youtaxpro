@@ -3,7 +3,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="footer-logo">
-          <img src="/berk.png" alt="" width="52" height="52" loading="lazy" />
+          <img src="/berk.png" :alt="$t('imgAlt.logo')" width="52" height="52" loading="lazy" />
           <div>
             <strong>Berkeley U.S. Tax Advisors</strong>
             <span>{{ $t('footer.companyName') }}</span>

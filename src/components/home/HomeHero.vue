@@ -3,7 +3,7 @@
     <picture class="hero-bg" aria-hidden="true">
       <source :srcset="bgAvif" type="image/avif" />
       <source :srcset="bgWebp" type="image/webp" />
-      <img :src="bgJpg" alt="" fetchpriority="high" decoding="async" />
+      <img :src="bgJpg" :alt="$t('imgAlt.goldenGate')" fetchpriority="high" decoding="async" />
     </picture>
 
     <div class="container hero-grid">

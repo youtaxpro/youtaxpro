@@ -5,7 +5,7 @@
     <picture class="sv-bg" aria-hidden="true">
       <source :srcset="canyonAvif" type="image/avif" />
       <source :srcset="canyonWebp" type="image/webp" />
-      <img :src="canyonJpg" alt="" decoding="async" />
+      <img :src="canyonJpg" :alt="$t('imgAlt.grandCanyon')" decoding="async" />
     </picture>
     <div class="sv">
       <header class="sv-header">

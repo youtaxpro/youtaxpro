@@ -3,7 +3,7 @@
     <picture class="page-hero-bg" aria-hidden="true">
       <source :srcset="bgAvif" type="image/avif" />
       <source :srcset="bgWebp" type="image/webp" />
-      <img :src="bgJpg" alt="" decoding="async" />
+      <img :src="bgJpg" :alt="$t('imgAlt.goldenGate')" decoding="async" />
     </picture>
     <div class="container">
       <span v-if="eyebrow" class="page-hero-eyebrow">{{ eyebrow }}</span>

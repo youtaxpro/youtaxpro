@@ -5,7 +5,7 @@
       <picture>
         <source :srcset="villaAvif" type="image/avif" />
         <source :srcset="villaWebp" type="image/webp" />
-        <img :src="villaJpg" alt="" loading="lazy" decoding="async" />
+        <img :src="villaJpg" :alt="$t('imgAlt.sfSkyline')" loading="lazy" decoding="async" />
       </picture>
     </div>
     <div class="container">
