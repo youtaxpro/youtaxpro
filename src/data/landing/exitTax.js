@@ -5,7 +5,7 @@
 
 export default {
   slug: 'exit-tax',
-  updated: '2026-11-11', // 내용을 고칠 때마다 갱신 (sitemap lastmod · Article dateModified)
+  updated: '2026-12-16', // 내용을 고칠 때마다 갱신 (sitemap lastmod · Article dateModified)
   name: 'Exit Tax',
   summary: {
     ko: '미국 시민권 포기·장기 영주권 반납 시 전 세계 자산을 간주매각해 과세하는 규정. Form 8854.',
@@ -94,7 +94,7 @@ export default {
 
     faq: [
       {
-        q: '그린카드만 반납해도 국적포기세 대상인가요?',
+        q: '미국 영주권(그린카드)을 포기·반납해도 국적포기세 대상인가요?',
         a: '직전 15년 중 8년 이상 영주권을 보유한 "장기 영주권자"가 영주권을 반납하거나 조세조약상 비거주자가 되면 대상 판정을 받습니다. 이후 순자산·세액·컴플라이언스 기준으로 covered expatriate 여부가 결정됩니다.',
       },
       {
