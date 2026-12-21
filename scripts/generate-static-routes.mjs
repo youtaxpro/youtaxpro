@@ -255,7 +255,8 @@ function bodyHtml(route, locale) {
       `<h2>${esc(msg.profile.name)} — ${esc(msg.profile.title)}</h2>`,
       `<p>${esc(msg.profile.sections.intro.content)} ${esc(msg.profile.sections.experience.content)}</p>`,
     );
-    if (blogPosts.length) {
+    // 블로그 글은 한국어라 영문 홈에는 넣지 않는다(영문 가이드 목록은 위에 이미 있다).
+    if (blogPosts.length && !en) {
       parts.push(
         `<h2>${en ? 'Latest columns' : '최신 미국세금 칼럼'}</h2>`,
         `<ul>${blogPosts.slice(0, 6).map((p) => `<li><a href="${esc(p.link)}">${esc(p.title)}</a></li>`).join('')}</ul>`,
@@ -306,7 +307,7 @@ function bodyHtml(route, locale) {
   parts.push(
     `<h2>${en ? 'Contact' : '상담 문의'}</h2>`,
     `<p>${esc(msg.footer.companyName)} · ${esc(msg.footer.address)} · <a href="${CONTACT.phoneHref}">${CONTACT.phoneDisplay}</a> · <a href="mailto:${CONTACT.email}">${CONTACT.email}</a></p>`,
-    `<p><a href="${href('/', locale)}">${en ? 'Home' : '홈'}</a> · <a href="${href('/about', locale)}">${en ? 'About the CPA' : 'CPA 프로필'}</a> · <a href="${href('/services', locale)}">${en ? 'Services' : '서비스 안내'}</a> · <a href="${href('/guides', locale)}">${en ? 'Guides' : '가이드'}</a> · <a href="${href('/faq', locale)}">FAQ</a> · <a href="${href('/contactus', locale)}">${en ? 'Contact' : '문의하기'}</a> · ${SOCIAL.map((s) => `<a href="${s.url}">${esc(s.label[locale])}</a>`).join(' · ')}</p>`,
+    `<p><a href="${href('/', locale)}">${en ? 'Home' : '홈'}</a> · <a href="${href('/about', locale)}">${en ? 'About the CPA' : 'CPA 프로필'}</a> · <a href="${href('/services', locale)}">${en ? 'Services' : '서비스 안내'}</a> · <a href="${href('/guides', locale)}">${en ? 'Guides' : '가이드'}</a> · <a href="${href('/faq', locale)}">FAQ</a> · <a href="${href('/contactus', locale)}">${en ? 'Contact' : '문의하기'}</a>${en ? '' : ` · ${SOCIAL.map((s) => `<a href="${s.url}">${esc(s.label[locale])}</a>`).join(' · ')}`}</p>`,
   );
   return `<div class="prerender">${parts.join('')}</div>`;
 }
@@ -322,12 +323,45 @@ function hreflangTags(basePath) {
     .join('\n    ');
 }
 
+// index.html 의 AccountingService(#business) 스키마는 한국어로 적혀 있다.
+// 영문 페이지에서는 같은 업체 정보를 영어로 바꿔 넣는다(@id 는 그대로 두어 같은 업체로 묶이게).
+const BUSINESS_LD_RE = /<script type="application\/ld\+json">\s*(\{[\s\S]*?"@type":\s*"AccountingService"[\s\S]*?\})\s*<\/script>/;
+function englishBusinessLd(html) {
+  const m = html.match(BUSINESS_LD_RE);
+  if (!m) return html;
+  const data = JSON.parse(m[1]);
+  Object.assign(data, {
+    alternateName: ['Berkeley U.S. Tax Advisors Co., Ltd.', '주식회사 버클리유에스택스어드바이저'],
+    description:
+      'U.S. tax filing for American citizens and green card holders living in Korea. A California CPA handles FBAR, FATCA, PFIC, exit tax, foreign asset reporting and double taxation.',
+    url: canonicalFor('/', 'en'),
+    address: {
+      ...data.address,
+      streetAddress: 'Ste 201, 573 Samseong-ro',
+      addressLocality: 'Gangnam-gu',
+      addressRegion: 'Seoul',
+    },
+    areaServed: [
+      { '@type': 'Country', name: 'South Korea' },
+      { '@type': 'Country', name: 'United States' },
+    ],
+    founder: {
+      ...data.founder,
+      name: 'Ahreum Im',
+      jobTitle: 'Certified Public Accountant (California)',
+    },
+  });
+  const ld = `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+  return html.replace(BUSINESS_LD_RE, () => ld);
+}
+
 function applyMeta(html, route, locale) {
   const title = route.title[locale] || route.title.ko;
   const description = route.description[locale] || route.description.ko;
   const canonical = canonicalFor(route.path, locale);
 
   let out = html.replace(/<html lang="[^"]*"/, `<html lang="${locale}"`);
+  if (locale === 'en') out = englishBusinessLd(out);
   // 템플릿에 박혀 있던 기본 hreflang 링크 제거 (아래에서 페이지별로 다시 주입)
   out = out.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*"[^>]*>\n?/g, '');
   out = out.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${title}</title>`);

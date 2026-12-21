@@ -1,48 +1,57 @@
 <template>
-  <div class="contact-fab" role="complementary" aria-label="상담 연락처">
+  <div class="contact-fab" role="complementary" :aria-label="t.region">
     <a
       class="fab-item fab-phone"
       href="tel:+821059094868"
-      aria-label="전화 상담 010-5909-4868"
+      :aria-label="`${t.phone} 010-5909-4868`"
       @click="track('phone')"
     >
       <Phone :size="20" aria-hidden="true" />
-      <span class="fab-label">전화 상담</span>
+      <span class="fab-label">{{ t.phone }}</span>
     </a>
 
     <!-- 휴대폰: 카카오톡 앱을 바로 연다 / PC: QR 코드 창을 띄운다 -->
     <a
       class="fab-item fab-kakao"
       :href="kakaoWebUrl"
-      aria-label="카카오톡으로 상담하기"
+      :aria-label="t.kakaoAria"
       @click="openKakao"
     >
       <MessageCircle :size="20" aria-hidden="true" />
-      <span class="fab-label">카톡 상담</span>
+      <span class="fab-label">{{ t.kakao }}</span>
     </a>
 
     <a
       class="fab-item fab-email"
       href="mailto:amy@youtaxpro.com"
-      aria-label="이메일 문의 amy@youtaxpro.com"
+      :aria-label="`${t.emailAria} amy@youtaxpro.com`"
       @click="track('email')"
     >
       <Mail :size="20" aria-hidden="true" />
-      <span class="fab-label">이메일</span>
+      <span class="fab-label">{{ t.email }}</span>
     </a>
   </div>
 </template>
 
 <script>
+import { computed } from 'vue';
 import { Phone, Mail, MessageCircle } from 'lucide-vue-next';
 import { gaEvent } from '../../seo/analytics';
 import { kakaoWebUrl, openKakao } from '../../composables/useKakao';
+import { useLocalePath } from '../../composables/useLocalePath';
+
+const LABELS = {
+  ko: { region: '상담 연락처', phone: '전화 상담', kakao: '카톡 상담', kakaoAria: '카카오톡으로 상담하기', email: '이메일', emailAria: '이메일 문의' },
+  en: { region: 'Contact options', phone: 'Call', kakao: 'KakaoTalk', kakaoAria: 'Chat on KakaoTalk', email: 'Email', emailAria: 'Email' },
+};
 
 export default {
   name: 'ContactFab',
   components: { Phone, Mail, MessageCircle },
   setup() {
-    return { kakaoWebUrl, openKakao };
+    const { currentLocale } = useLocalePath();
+    const t = computed(() => LABELS[currentLocale.value] || LABELS.ko);
+    return { kakaoWebUrl, openKakao, t };
   },
   methods: {
     track(method) {

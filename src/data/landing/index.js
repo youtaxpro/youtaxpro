@@ -72,6 +72,7 @@ export function guidesList(locale = 'ko') {
     path: '/' + (page.slug || key),
     title: { ko: page.ko.h1, en: page.en.h1 },
     name: page.name,
+    updated: page.updated || null,
     summary: page.summary
       ? { ko: page.summary.ko, en: page.summary.en }
       : { ko: page.ko.lead, en: page.en.lead },
@@ -80,6 +81,7 @@ export function guidesList(locale = 'ko') {
     path: g.path,
     name: (g.name && typeof g.name === 'object' ? g.name[locale] || g.name.ko : g.name) || null,
     title: g.title[locale] || g.title.ko,
+    updated: g.updated,
     summary: g.summary[locale] || g.summary.ko,
   }));
 }
