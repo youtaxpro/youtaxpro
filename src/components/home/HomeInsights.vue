@@ -11,16 +11,28 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Insights</span>
-        <h2>{{ locale === 'en' ? 'Latest columns' : '최신 미국세금 칼럼' }}</h2>
+        <h2>{{ locale === 'en' ? 'Recently updated guides' : '최신 미국세금 칼럼' }}</h2>
         <p>
           {{ locale === 'en'
-            ? 'Real-world U.S. tax topics, explained in Korean on our blogs.'
+            ? 'Our latest U.S. tax guides for Americans in Korea.'
             : '실무에서 자주 나오는 미국세금 주제를 블로그에 쉽게 풀어 둡니다. 궁금한 주제를 먼저 읽어 보세요.' }}
         </p>
       </div>
 
-      <div class="insights-grid">
-        <ul class="post-list">
+      <div :class="['insights-grid', { 'insights-grid--single': locale === 'en' }]">
+        <!-- 영문 홈: 한국어 블로그 제목 대신 최근 갱신된 영문 가이드를 보여 준다 -->
+        <ul v-if="locale === 'en'" class="post-list">
+          <li v-for="g in enGuides" :key="g.path">
+            <router-link :to="lp(g.path)" class="post">
+              <span class="post-meta">
+                <em>Guide</em>
+                <time v-if="g.updated" :datetime="g.updated">{{ g.updated.replace(/-/g, '.') }}</time>
+              </span>
+              <strong>{{ g.title }}</strong>
+            </router-link>
+          </li>
+        </ul>
+        <ul v-else class="post-list">
           <li v-for="p in posts" :key="p.link">
             <a :href="p.link" target="_blank" rel="noopener" class="post" @click="track('post')">
               <span class="post-meta">
@@ -32,7 +44,8 @@
           </li>
         </ul>
 
-        <ul class="channels">
+        <!-- 채널(티스토리·네이버·인스타그램)은 한국어라 영문 페이지에서는 보이지 않는다 -->
+        <ul v-if="locale !== 'en'" class="channels">
           <li v-for="s in SOCIAL" :key="s.key">
             <a :href="s.url" target="_blank" rel="noopener" :class="['channel', `channel--${s.key}`]" @click="track(s.key)">
               <span class="channel-mark" aria-hidden="true">
@@ -62,6 +75,8 @@ import villaJpg from '../../assets/sanfranvilla.jpg';
 import villaWebp from '../../assets/optimized/sanfranvilla.webp';
 import villaAvif from '../../assets/optimized/sanfranvilla.avif';
 import { gaEvent } from '../../seo/analytics';
+import { guidesList } from '../../data/landing';
+import { useLocalePath } from '../../composables/useLocalePath';
 
 export default {
   name: 'HomeInsights',
@@ -74,7 +89,12 @@ export default {
       ? new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.')
       : '');
     const track = (target) => gaEvent('blog_click', { target });
-    return { locale, posts, SOCIAL, formatDate, track, villaJpg, villaWebp, villaAvif };
+    const { lp } = useLocalePath();
+    const enGuides = guidesList('en')
+      .slice()
+      .sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')))
+      .slice(0, 6);
+    return { locale, posts, enGuides, lp, SOCIAL, formatDate, track, villaJpg, villaWebp, villaAvif };
   },
 };
 </script>
@@ -101,6 +121,8 @@ export default {
   gap: 2rem;
   align-items: stretch; /* 오른쪽 채널 카드 높이를 왼쪽 칼럼 목록에 맞춤 */
 }
+
+.insights-grid--single { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0 auto; }
 
 .post-list {
   list-style: none;

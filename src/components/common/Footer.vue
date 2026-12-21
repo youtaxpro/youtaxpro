@@ -14,7 +14,7 @@
             ? 'U.S. tax filing for American citizens and green card holders in Korea and around the world — handled by a California CPA in Gangnam, Seoul.'
             : '한국을 비롯해 해외에 거주하는 미국 시민권자·영주권자를 위한 미국 세금 신고. 서울 강남에서 캘리포니아 CPA가 직접 처리합니다.' }}
         </p>
-        <SocialLinks />
+        <SocialLinks v-if="locale !== 'en'" />
       </div>
 
       <nav class="footer-col" :aria-label="locale === 'en' ? 'Guides' : '가이드'">
@@ -34,7 +34,7 @@
           <li><router-link :to="lp('/#checklists')">{{ $t('nav.checklists') }}</router-link></li>
           <li><router-link :to="lp('/faq')">{{ $t('nav.faq') }}</router-link></li>
           <li><router-link :to="lp('/contactus')">{{ $t('nav.contactUs') }}</router-link></li>
-          <li v-for="s in SOCIAL" :key="s.key">
+          <li v-for="s in (locale === 'en' ? [] : SOCIAL)" :key="s.key">
             <a :href="s.url" target="_blank" rel="noopener">{{ s.label[locale] || s.label.ko }}</a>
           </li>
         </ul>

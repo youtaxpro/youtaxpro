@@ -40,7 +40,7 @@
                 <em>{{ $t('contact.hours.weekend') }}</em>
               </span>
             </div>
-            <div class="cu-card cu-card--wide">
+            <div v-if="locale !== 'en'" class="cu-card cu-card--wide">
               <span class="cu-icon"><BookOpen :size="22" aria-hidden="true" /></span>
               <span class="cu-text">
                 <small>{{ t.channels }}</small>
