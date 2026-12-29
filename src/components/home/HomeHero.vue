@@ -21,6 +21,7 @@
 
         <div class="hero-actions">
           <a href="#consult" class="btn btn-gold">{{ t.cta }}</a>
+          <router-link v-if="t.ctaCheck" :to="lp('/check')" class="btn btn-ghost">{{ t.ctaCheck }}</router-link>
           <router-link :to="lp('/guides')" class="btn btn-ghost">{{ t.cta2 }}</router-link>
         </div>
 
@@ -130,6 +131,7 @@ const copy = {
     sub: '한국에 거주하는 미국 시민권자·영주권자를 위한 미국세무·미국세금 신고 전문. 연방·주 소득세부터 FBAR·FATCA, 미신고 정리(Streamlined)까지 캘리포니아 CPA가 직접 검토하고 신고합니다.',
     points: ['FBAR · FATCA · PFIC 해외자산 신고', '한·미 이중과세 최소화 (FEIE · 외국납부세액공제)', '한국어·영어 상담, 전 과정 비대면 가능'],
     cta: '상담 신청하기',
+    ctaCheck: '신고 대상 1분 확인', // 진단기는 아직 한국어판만 있다
     cta2: '미국세금 가이드 보기',
     season: '2026 과세연도 신고(2027년 접수) · 해외 거주자 자동 연장 기한 2027년 6월 15일',
     formTitle: '상담 신청',

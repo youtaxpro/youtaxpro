@@ -1,6 +1,6 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { localeOfPath, localizedPath, stripLocalePrefix } from '../seo/routeMeta';
+import { hasLocale, localeOfPath, localizedPath, stripLocalePrefix } from '../seo/routeMeta';
 
 // GitHub Pages는 /fbar 를 /fbar/ 로 301 리다이렉트한다. 렌더링된 내부 링크가
 // 리다이렉트되는 주소를 가리키면 Google이 슬래시 없는 URL을 따로 색인하므로,
@@ -19,8 +19,9 @@ export function useLocalePath() {
     return hash ? `${out}#${hash}` : out;
   };
 
-  // 같은 페이지의 반대 언어 경로 (언어 전환 버튼용)
+  // 같은 페이지의 반대 언어 경로 (언어 전환 버튼용). 그 언어판이 없는 페이지는 홈으로 보낸다.
   const switchLocalePath = (targetLocale) => {
+    if (!hasLocale(route.path, targetLocale)) return withSlash(localizedPath('/', targetLocale));
     const out = withSlash(localizedPath(stripLocalePrefix(route.path), targetLocale));
     return out + (route.hash || '');
   };

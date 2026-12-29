@@ -16,6 +16,7 @@ import {
   canonicalFor,
   alternatesFor,
   localizedPath,
+  hasLocale,
 } from '../src/seo/routeMeta.js';
 import { i18n } from '../src/i18n/index.js';
 import { landingDoc, landingPages, guidesList } from '../src/data/landing/index.js';
@@ -23,6 +24,7 @@ import { CONTACT, SOCIAL } from '../src/data/site.js';
 import { serviceGroups, serviceSteps, servicesCopy } from '../src/data/services.js';
 import { about } from '../src/data/about.js';
 import { faqCategories, faqItems } from '../src/data/faq.js';
+import { checkIntro, filingLinks, guideBanner, guidesWithCheck } from '../src/data/check.js';
 
 const SITE = 'https://youtaxpro.com';
 let blogPosts = [];
@@ -192,6 +194,32 @@ function guidesJsonLd(route, locale) {
   return [page, crumbs].map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join('\n    ');
 }
 
+// 신고 대상 진단기: WebApplication + BreadcrumbList 스키마
+function checkJsonLd(route, locale) {
+  const url = canonicalFor(route.path, locale);
+  const name = route.title[locale].split(' | ')[0];
+  const app = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name,
+    description: route.description[locale],
+    url,
+    inLanguage: locale,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    publisher: { '@id': `${SITE}/#business` },
+  };
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '홈', item: canonicalFor('/', locale) },
+      { '@type': 'ListItem', position: 2, name, item: url },
+    ],
+  };
+  return [app, crumbs].map((d) => `<script type="application/ld+json">${JSON.stringify(d)}</script>`).join('\n    ');
+}
+
 function webSiteJsonLd(locale) {
   const data = {
     '@context': 'https://schema.org',
@@ -238,7 +266,13 @@ function bodyHtml(route, locale) {
   if (route.landingKey) {
     const doc = landingDoc(route.landingKey, locale);
     parts.push(`<h1>${esc(doc.h1)}</h1>`, `<p>${esc(doc.lead)}</p>`);
-    for (const sec of doc.sections) parts.push(`<h2>${esc(sec.h)}</h2>`, ...sec.body.map(blockHtml));
+    const showCheck = hasLocale('/check', locale) && guidesWithCheck.includes(route.path);
+    doc.sections.forEach((sec, i) => {
+      parts.push(`<h2>${esc(sec.h)}</h2>`, ...sec.body.map(blockHtml));
+      if (i === 0 && showCheck) {
+        parts.push(`<p>${esc(guideBanner.title)} ${esc(guideBanner.text)} <a href="${href('/check', locale)}">${esc(guideBanner.button)}</a></p>`);
+      }
+    });
     if (doc.faq?.length) {
       parts.push(`<h2>${en ? 'FAQ' : '자주 묻는 질문'}</h2>`);
       for (const f of doc.faq) parts.push(`<h3>${esc(f.q)}</h3>`, `<p>${esc(f.a)}</p>`);
@@ -248,6 +282,7 @@ function bodyHtml(route, locale) {
     parts.push(
       `<h1>${en ? 'U.S. tax filing for Americans living in Korea' : '한국 거주 미국 시민권자·영주권자를 위한 미국세무·미국세금 신고'}</h1>`,
       `<p>${esc(route.description[locale])}</p>`,
+      ...(hasLocale('/check', locale) ? [`<p><a href="${href('/check', locale)}">신고 대상 1분 확인</a></p>`] : []),
       `<h2>${en ? 'Services' : '서비스 안내'}</h2>`,
       `<ul>${Array.from({ length: 8 }, (_, i) => `<li>${esc(msg.services[`service${i + 1}`].items[0])}</li>`).join('')}</ul>`,
       `<h2>${en ? 'U.S. tax guides' : '주제별 미국세금 가이드'}</h2>`,
@@ -262,6 +297,13 @@ function bodyHtml(route, locale) {
         `<ul>${blogPosts.slice(0, 6).map((p) => `<li><a href="${esc(p.link)}">${esc(p.title)}</a></li>`).join('')}</ul>`,
       );
     }
+  } else if (route.path === '/check') {
+    parts.push(
+      `<h1>${esc(checkIntro.title)}</h1>`,
+      `<p>${esc(checkIntro.lead)}</p>`,
+      `<h2>${esc(checkIntro.filingsTitle)}</h2>`,
+      `<ul>${filingLinks.map((f) => `<li><a href="${href(f.to, locale)}">${esc(f.title)}</a></li>`).join('')}</ul>`,
+    );
   } else if (route.path === '/services') {
     parts.push(`<h1>${esc(servicesCopy.h1[locale])}</h1>`, `<p>${esc(servicesCopy.lead[locale])}</p>`);
     for (const g of serviceGroups) {
@@ -386,12 +428,13 @@ function applyMeta(html, route, locale) {
     const a = landingArticleJsonLd(route, locale);
     if (a) head.push(a);
   }
+  if (route.path === '/check') head.push(checkJsonLd(route, locale));
   if (route.path === '/about') head.push(aboutJsonLd(locale));
   if (route.path === '/services') head.push(servicesJsonLd(locale));
   if (route.path === '/guides') head.push(guidesJsonLd(route, locale));
   if (route.path === '/') head.push(webSiteJsonLd(locale));
   out = out.replace('<div id="app"></div>', () => `<div id="app">${bodyHtml(route, locale)}</div>`);
-  return out.replace('</head>', () => `  ${head.join('\n    ')}\n  </head>`);
+  return out.replace('</head>', () => `  ${head.filter(Boolean).join('\n    ')}\n  </head>`);
 }
 
 function outFileFor(basePath, locale) {
@@ -402,13 +445,14 @@ function outFileFor(basePath, locale) {
 
 let count = 0;
 for (const locale of LOCALES) {
-  for (const route of routeSeo) {
+  const pages = routeSeo.filter((r) => hasLocale(r.path, locale));
+  for (const route of pages) {
     const file = outFileFor(route.path, locale);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, applyMeta(template, route, locale), 'utf8');
     count += 1;
   }
-  console.log(`  ✓ ${locale}: ${routeSeo.length} pages`);
+  console.log(`  ✓ ${locale}: ${pages.length} pages`);
 }
 
 // --- sitemap.xml (ko + en, hreflang 대체 링크 포함) ---
@@ -430,14 +474,14 @@ function lastmodFor(route) {
 const XHTML_NS = 'xmlns:xhtml="http://www.w3.org/1999/xhtml"';
 const urls = [];
 for (const route of routeSeo) {
-  for (const locale of LOCALES) {
+  for (const locale of LOCALES.filter((l) => hasLocale(route.path, l))) {
     const alts = alternatesFor(route.path)
       .filter((a) => a.hreflang !== 'x-default')
       .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`)
       .join('\n');
     const updated = lastmodFor(route);
     urls.push(
-      `  <url>\n    <loc>${canonicalFor(route.path, locale)}</loc>\n${alts}\n` +
+      `  <url>\n    <loc>${canonicalFor(route.path, locale)}</loc>\n${alts ? `${alts}\n` : ''}` +
         (updated ? `    <lastmod>${updated}</lastmod>\n` : '') +
         `    <changefreq>${route.path === '/' ? 'daily' : 'monthly'}</changefreq>\n  </url>`
     );
@@ -459,7 +503,7 @@ const companyPaths = ['/about', '/faq', '/contactus'];
 const guidePaths = routeSeo
   .map((r) => r.path)
   .filter((p) => p !== '/' && p !== '/privacy' && !servicePaths.includes(p) && !companyPaths.includes(p));
-const section = (title, paths, locale) => `## ${title}\n\n${paths.map((p) => llmsLine(byPath[p], locale)).join('\n')}\n`;
+const section = (title, paths, locale) => `## ${title}\n\n${paths.filter((p) => hasLocale(p, locale)).map((p) => llmsLine(byPath[p], locale)).join('\n')}\n`;
 const llms = `# Berkeley U.S. Tax Advisors (버클리유에스택스어드바이저)
 
 > U.S. tax filing for American citizens and green card holders living in Korea, handled by a California CPA in Gangnam, Seoul. 한국 거주 미국 시민권자·영주권자를 위한 미국 세금 신고 전문 사무소입니다.

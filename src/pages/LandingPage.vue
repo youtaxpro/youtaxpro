@@ -35,7 +35,8 @@
         </aside>
 
         <article class="lp">
-          <section v-for="(sec, i) in doc.sections" :id="`s-${i + 1}`" :key="i" class="lp-section">
+          <template v-for="(sec, i) in doc.sections" :key="i">
+          <section :id="`s-${i + 1}`" class="lp-section">
             <h2><span class="lp-num">{{ String(i + 1).padStart(2, '0') }}</span>{{ sec.h }}</h2>
             <template v-for="(block, j) in sec.body" :key="j">
               <p v-if="typeof block === 'string'">{{ block }}</p>
@@ -73,6 +74,16 @@
               </div>
             </template>
           </section>
+
+          <!-- 신고 대상 진단기 안내 (진단 결과와 이어지는 가이드의 첫 섹션 뒤) -->
+          <aside v-if="i === 0 && showCheck" class="lp-check">
+            <div>
+              <p class="lp-check-title">{{ guideBanner.title }}</p>
+              <p>{{ guideBanner.text }}</p>
+            </div>
+            <router-link :to="lp('/check')" class="btn btn-navy">{{ guideBanner.button }}</router-link>
+          </aside>
+          </template>
 
           <section v-if="doc.faq && doc.faq.length" id="faq" class="lp-section">
             <h2><span class="lp-num">Q&amp;A</span>{{ en ? 'FAQ' : '자주 묻는 질문' }}</h2>
@@ -137,6 +148,8 @@ import {
 } from 'lucide-vue-next';
 import MainLayout from '../layouts/MainLayout.vue';
 import { landingDoc } from '../data/landing';
+import { guideBanner, guidesWithCheck } from '../data/check';
+import { hasLocale } from '../seo/routeMeta';
 import { useLocalePath } from '../composables/useLocalePath';
 
 export default {
@@ -152,6 +165,7 @@ export default {
     const key = computed(() => route.meta?.seo?.landingKey);
     const doc = computed(() => landingDoc(key.value, locale.value));
     const en = computed(() => locale.value === 'en');
+    const showCheck = computed(() => hasLocale('/check', locale.value) && guidesWithCheck.includes(`/${key.value}`));
 
     const toc = computed(() => {
       if (!doc.value) return [];
@@ -173,7 +187,7 @@ export default {
     onBeforeUnmount(() => mq?.removeEventListener?.('change', sync));
     const onTocClick = () => { if (mq && !mq.matches) tocOpen.value = false; };
 
-    return { doc, locale, en, lp, toc, tocOpen, onTocClick };
+    return { doc, showCheck, guideBanner, locale, en, lp, toc, tocOpen, onTocClick };
   },
 };
 </script>
@@ -363,6 +377,23 @@ export default {
   transform: rotate(45deg);
 }
 
+/* 신고 대상 진단기 안내 */
+.lp-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 2rem;
+  background: var(--gold-100);
+  border: 1px solid #fde4b0;
+  border-radius: var(--radius);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+.lp-check-title { font-size: 1.05rem; font-weight: 700; color: var(--navy-900); }
+.lp-check .btn { flex: none; }
+
 /* 표 */
 .lp-table { margin: 1rem 0 1.25rem; }
 .lp-table-scroll {
@@ -546,6 +577,7 @@ export default {
   .lp-section { padding: 1.4rem 1.15rem; border-radius: 12px; }
   .lp-section h2 { font-size: 1.12rem; flex-direction: column; gap: 0.45rem; }
   .lp-num { transform: none; }
+  .lp-check { flex-direction: column; align-items: stretch; padding: 1.25rem 1.15rem; border-radius: 12px; }
   .lp-table { margin-left: -0.4rem; margin-right: -0.4rem; }
   .lp-table table { min-width: 520px; font-size: 0.85rem; }
   .lp-table th, .lp-table td { padding: 0.6rem 0.7rem; }

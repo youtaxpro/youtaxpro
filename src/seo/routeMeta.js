@@ -164,6 +164,18 @@ export const routeSeo = [
     },
   },
   {
+    path: '/check',
+    name: 'Check',
+    locales: ['ko'], // 영어판을 만들면 이 줄을 지우고 title/description 에 en 을 추가한다
+    updated: '2026-12-29', // 내용을 고칠 때마다 갱신 (sitemap lastmod)
+    title: {
+      ko: '미국 세금 신고 대상 확인 (1분 진단) | 버클리유에스택스',
+    },
+    description: {
+      ko: '나도 미국에 신고해야 할까? 몇 가지 질문으로 소득세, FBAR, FATCA, PFIC 등 확인이 필요한 신고를 알아보세요.',
+    },
+  },
+  {
     path: '/services',
     name: 'Services',
     updated: '2026-11-30', // 내용을 고칠 때마다 갱신 (sitemap lastmod)
@@ -341,6 +353,13 @@ export const routeSeoByName = Object.fromEntries(routeSeo.map((r) => [r.name, r]
 // en: /en 접두어        (/en, /en/fbar)
 export const LOCALES = ['ko', 'en'];
 
+// 해당 언어판이 있는 페이지인지. routeSeo 에 locales 가 없으면 모든 언어가 있다.
+export function hasLocale(basePath, locale) {
+  const base = stripLocalePrefix(basePath);
+  const locales = routeSeo.find((r) => r.path === base)?.locales;
+  return !locales || locales.includes(locale);
+}
+
 // 로케일 접두어를 제거한 "기준 경로"(ko 기준)를 돌려준다. 예) /en/fbar → /fbar
 export function stripLocalePrefix(path) {
   const p = (path || '/').replace(/\/+$/, '') || '/';
@@ -370,9 +389,10 @@ export function canonicalFor(basePath, locale = DEFAULT_LOCALE) {
   return SITE_URL + p.replace(/\/?$/, '/');
 }
 
-// 한 페이지의 hreflang 대체 링크 목록 (ko / en / x-default)
+// 한 페이지의 hreflang 대체 링크 목록 (ko / en / x-default). 한 언어만 있는 페이지는 없음.
 export function alternatesFor(basePath) {
   const base = stripLocalePrefix(basePath);
+  if (!LOCALES.every((l) => hasLocale(base, l))) return [];
   return [
     { hreflang: 'ko', href: canonicalFor(base, 'ko') },
     { hreflang: 'en', href: canonicalFor(base, 'en') },

@@ -9,7 +9,8 @@ const messages = {
       faq: 'FAQ',
       contactUs: 'Contact Us',
       privacy: 'Privacy Policy',
-      guides: 'Guides'
+      guides: 'Guides',
+      check: 'Do I Need to File?'
     },
     hero: {
       title: 'Building Trust Through Expertise and Results',
@@ -258,7 +259,8 @@ const messages = {
       faq: '자주묻는질문',
       contactUs: '문의하기',
       privacy: '개인정보처리방침',
-      guides: '가이드'
+      guides: '가이드',
+      check: '신고 대상 확인'
     },
     hero: {
       title: '미국 세금 신고 전문',
