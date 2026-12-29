@@ -6,6 +6,7 @@ import {
   routeSeoByName,
   canonicalFor,
   alternatesFor,
+  hasLocale,
 } from '../seo/routeMeta';
 import { gaPageView } from '../seo/analytics';
 import FAQ from '../pages/FAQ.vue';
@@ -38,6 +39,7 @@ const baseRoutes = [
   { seg: 'nonresident-spouse', name: 'NonresidentSpouse', component: Landing },
   { seg: 'korean-corporation', name: 'KoreanCorporation', component: Landing },
   { seg: 'tax-extension', name: 'TaxExtension', component: Landing },
+  { seg: 'check', name: 'Check', component: () => import('../pages/Check.vue') },
   { seg: 'services', name: 'Services', component: () => import('../pages/Services.vue') },
   { seg: 'about', name: 'About', component: () => import('../pages/About.vue') },
   { seg: 'privacy', name: 'PrivacyPolicy', component: () => import('../pages/PrivacyPolicy.vue') },
@@ -47,6 +49,7 @@ const routes = [];
 for (const locale of LOCALES) {
   const prefix = locale === 'en' ? '/en' : '';
   for (const r of baseRoutes) {
+    if (!hasLocale(`/${r.seg}`, locale)) continue;
     routes.push({
       path: r.seg === '' ? prefix || '/' : `${prefix}/${r.seg}`,
       name: locale === 'ko' ? r.name : `${r.name}__en`,
@@ -119,7 +122,10 @@ router.afterEach((to) => {
   document.documentElement.lang = locale;
   setMeta('meta[name="description"]', 'content', description);
   setLink('canonical', canonical);
-  for (const alt of alternatesFor(basePath)) setLink('alternate', alt.href, alt.hreflang);
+  const alternates = alternatesFor(basePath);
+  // 한 언어만 있는 페이지로 옮겨 왔을 때 이전 페이지의 hreflang 이 남지 않게 한다.
+  if (!alternates.length) document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  for (const alt of alternates) setLink('alternate', alt.href, alt.hreflang);
 
   setMeta('meta[property="og:title"]', 'content', title);
   setMeta('meta[property="og:description"]', 'content', description);

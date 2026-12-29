@@ -49,16 +49,18 @@
 </template>
 
 <script>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue';
 import { useRouter } from 'vue-router';
 import { Menu, X } from 'lucide-vue-next';
 import { useLocalePath } from '../../composables/useLocalePath';
 import { CONTACT } from '../../data/site';
+import { hasLocale } from '../../seo/routeMeta';
 
-const items = [
+const allItems = [
   { to: '/about', label: 'nav.aboutUs' },
   { to: '/services', label: 'nav.services' },
   { to: '/guides', label: 'nav.guides' },
+  { to: '/check', label: 'nav.check' },
   { to: '/#checklists', label: 'nav.checklists' },
   { to: '/faq', label: 'nav.faq' },
   { to: '/contactus', label: 'nav.contactUs' },
@@ -75,6 +77,7 @@ export default {
   setup(props, { emit }) {
     const router = useRouter();
     const { currentLocale, lp, switchLocalePath } = useLocalePath();
+    const items = computed(() => allItems.filter((item) => hasLocale(item.to.split('#')[0], currentLocale.value)));
     const isScrolled = ref(false);
     const isMenuOpen = ref(false);
 
@@ -239,6 +242,12 @@ export default {
   border-bottom: 1px solid var(--line);
 }
 .mobile-phone { text-align: center; font-weight: 700; color: var(--navy-800); }
+
+/* 메뉴가 7개라 좁은 PC 화면에서는 간격을 줄여 한 줄로 유지한다 */
+@media (max-width: 1180px) {
+  .nav-links { gap: 1.1rem; }
+  .nav-links a { font-size: 0.9rem; white-space: nowrap; }
+}
 
 @media (max-width: 1024px) {
   .nav-links { display: none; }
